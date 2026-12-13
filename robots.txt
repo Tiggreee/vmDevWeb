@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tiggreee.github.io/vmDevWeb/sitemap.xml
+Sitemap: https://www.vmdev.lat/sitemap.xml

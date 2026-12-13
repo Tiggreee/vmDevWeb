@@ -2,25 +2,17 @@
   "name": "vmdev-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio de vmDev con frontend estatico y API de contacto opcional.",
-  "main": "server/index.js",
+  "description": "Portfolio de vmDev: sitio estatico y funcion serverless para el formulario de contacto.",
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "check": "node --check main.js && node --check server/index.js",
+    "check": "node --check main.js && node --check api/contact.js && node --check api/health.js",
     "lint": "npm run check",
-    "test": "node scripts/smoke-contact.js",
-    "typecheck": "node -e \"console.log('typecheck: not required for this stack')\"",
+    "test": "node --test",
     "build": "node -e \"console.log('build: static frontend, no compile step')\""
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^8.0.0",
     "pg": "^8.13.1"
   }
 }

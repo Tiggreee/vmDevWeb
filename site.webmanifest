@@ -1,24 +1,14 @@
 {
-  "name": "vmDev Portfolio",
+  "name": "Victor Salgado (vmDev)",
   "short_name": "vmDev",
-  "start_url": "/vmDevWeb/",
-  "scope": "/vmDevWeb/",
-  "display": "standalone",
-  "background_color": "#0f1418",
-  "theme_color": "#0f1418",
-  "description": "Portfolio tecnico de vmDev enfocado en desarrollo web full stack y mejora continua.",
+  "description": "Portfolio of Victor Salgado, full stack developer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#100e11",
+  "theme_color": "#100e11",
   "icons": [
-    {
-      "src": "assets/vmdev_favicon_192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/vmdev_favicon_512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

@@ -1,14 +1,12 @@
 // Formulario de contacto de vmdev.lat — funcion serverless en Vercel.
 //
-// Reemplaza al servicio Express de server/index.js, que quedo suspendido.
-// Misma validacion y mismo esquema en Postgres; ademas manda aviso por correo,
-// que es lo que faltaba: antes un mensaje entraba a la base y nadie se enteraba.
+// Valida el mensaje, lo guarda en Postgres y manda un aviso por correo.
 //
 // Variables de entorno:
 //   DATABASE_URL      Postgres (Neon, Supabase o cualquiera). Requerida.
 //   ALLOWED_ORIGINS   Origenes separados por coma. Requerida en produccion.
-//   RESEND_API_KEY    Opcional. Si esta, manda aviso por correo.
-//   NOTIFY_EMAIL      A donde llega el aviso. Default: tiggreee@vmdev.lat.
+//   RESEND_API_KEY    Clave de Resend para el aviso.
+//   NOTIFY_EMAIL      Destinatario del aviso. Sin las dos ultimas solo guarda.
 
 const crypto = require('node:crypto');
 const { Pool } = require('pg');
@@ -19,7 +17,7 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
   .map((value) => value.trim())
   .filter(Boolean);
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || 'tiggreee@vmdev.lat';
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL;
 
 // El pool se reusa entre invocaciones mientras la instancia siga caliente.
 let pool;
@@ -27,7 +25,7 @@ const getPool = () => {
   if (!pool) {
     pool = new Pool({
       connectionString: DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
+      ssl: true,
       max: 1
     });
   }
@@ -55,7 +53,7 @@ const ensureTable = async (client) => {
 const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const notify = async ({ nombre, email, idea }) => {
-  if (!RESEND_API_KEY) return;
+  if (!RESEND_API_KEY || !NOTIFY_EMAIL) return;
   try {
     await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -102,7 +100,7 @@ module.exports = async (req, res) => {
   if (!isValidEmail(email)) {
     return res.status(400).json({ ok: false, error: 'Invalid email' });
   }
-  if (String(idea).length > 5000) {
+  if (String(nombre).length > 120 || String(email).length > 160 || String(idea).length > 5000) {
     return res.status(400).json({ ok: false, error: 'Message too long' });
   }
 

@@ -51,10 +51,14 @@ const ruleReply = document.querySelector('[data-rule-reply]');
 
 if (ruleForm && reservedOutput && ruleReply) {
   let reserved = 0;
+  // The last reply is kept as a function so a language change can say it again.
+  let reply = () => t('Request a quantity that exceeds the available stock.', 'Solicite una cantidad superior a la existencia disponible.');
+  const initialReply = reply;
 
-  const show = (message, rejected = false) => {
+  const show = (next, rejected = false) => {
+    reply = next;
     reservedOutput.textContent = String(reserved);
-    ruleReply.textContent = message;
+    ruleReply.textContent = reply();
     ruleReply.classList.toggle('is-rejected', rejected);
   };
 
@@ -64,7 +68,7 @@ if (ruleForm && reservedOutput && ruleReply) {
     const available = ON_HAND - reserved;
 
     if (quantity > available) {
-      show(t(
+      show(() => t(
         `409 INSUFFICIENT_STOCK: requested ${quantity}, available ${available}. State unchanged.`,
         `409 INSUFFICIENT_STOCK: solicitadas ${quantity}, disponibles ${available}. Estado sin cambios.`,
       ), true);
@@ -72,16 +76,19 @@ if (ruleForm && reservedOutput && ruleReply) {
     }
 
     reserved += quantity;
-    show(t(
-      `201 Created: reserved ${quantity}, available ${ON_HAND - reserved}. Invariant preserved.`,
-      `201 Created: reservadas ${quantity}, disponibles ${ON_HAND - reserved}. Invariante conservada.`,
+    const left = ON_HAND - reserved;
+    show(() => t(
+      `201 Created: reserved ${quantity}, available ${left}. Invariant preserved.`,
+      `201 Created: reservadas ${quantity}, disponibles ${left}. Invariante conservada.`,
     ));
   });
 
   ruleForm.addEventListener('reset', () => {
     reserved = 0;
-    show(t('Request a quantity that exceeds the available stock.', 'Solicite una cantidad superior a la existencia disponible.'));
+    show(initialReply);
   });
+
+  document.addEventListener('languagechanged', () => { ruleReply.textContent = reply(); });
 }
 
 // The SAML sketch: a session exists only if every check on the assertion passes.
