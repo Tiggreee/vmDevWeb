@@ -3,421 +3,242 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Victor Salgado (vmDev) - Full Stack Developer who owns business problems end-to-end: discovery, architecture, implementation, deployment, and operational stability." />
+    <meta name="description" content="Victor Salgado (vmDev), full stack developer in Mexico: React, TypeScript, Node.js, Java and Spring. Twelve years leading bilingual teams before writing software. Remote, English C2." />
     <meta name="theme-color" content="#100e11" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Victor Salgado | Full Stack Developer" />
-    <meta property="og:description" content="End-to-end system ownership from business problem framing to production stability and measurable operational outcomes." />
+    <meta property="og:description" content="Twelve years running teams taught me what breaks. Now I write the code that holds." />
     <meta property="og:image" content="https://tiggreee.github.io/vmDevWeb/assets/1sstlogo.png" />
     <title>Victor Salgado | Full Stack Developer</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/2ndlogo.png" />
-    <link rel="apple-touch-icon" href="assets/3rdlogo.png" />
+    <link rel="canonical" href="https://www.vmdev.lat/" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-180.png" />
+    <link rel="preload" href="assets/fonts/shoulders-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="vmDev home">
-        <img
-          src="assets/header-logo.webp"
-          alt="Logo vmDev"
-          width="136"
-          height="40"
-          sizes="136px"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
-        Menu
-      </button>
-      <nav class="main-nav" id="main-nav" data-nav aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#value">Value</a>
-        <a href="#stack">Stack</a>
-        <a href="#process">Process</a>
-        <a href="#engineering">Engineering</a>
-        <a href="#testing">Testing</a>
-        <a href="#story">Story</a>
-        <a href="#contact">Contact</a>
-        <a class="button button--ghost" href="https://github.com/Tiggreee" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </header>
+    <a class="skip-link" href="#content" data-es="Saltar al contenido">Skip to content</a>
+    <div class="depth" aria-hidden="true">
+      <div class="depth__mark"></div>
+    </div>
 
-    <main id="content">
-      <section class="hero" id="home">
-        <div class="hero__overlay" aria-hidden="true"></div>
-        <div class="hero__content container">
-            <p class="eyebrow">FULL STACK & DATA DEVELOPER · AVAILABLE FOR REMOTE US TEAMS</p>
-          <h1>I take full ownership of business-critical systems from problem definition to production stability.</h1>
-            <p class="hero__lead">
-              I am Victor Salgado (vmDev), a full stack and data-focused developer who can independently drive requirements, architecture, implementation, deployment, and support, including SQL-driven analysis and operational reporting.
-            </p>
-          <div class="hero__actions">
-            <a class="button button--solid" href="#projects">View case studies</a>
-            <a class="button button--ghost-light" href="#contact">Book an interview</a>
-            <a class="button button--ghost-light" href="VictorSalgado_CV_September2026.pdf" download>Download CV (PDF)</a>
-            <a class="button button--ghost-light" href="https://github.com/Tiggreee" target="_blank" rel="noopener">GitHub</a>
+    <div class="shell">
+      <header class="side">
+        <div>
+          <div class="side__top">
+            <img class="side__logo" src="assets/vm.svg" alt="vmDev" width="180" height="51" />
+            <button class="lang" type="button" data-lang-toggle lang="es" aria-label="Ver en español">ES</button>
           </div>
-          <ul class="hero__metrics" aria-label="Core capabilities">
-            <li>
-              <strong>End-to-end delivery</strong>
-              <span>Frontend, backend, APIs, and persistence</span>
-            </li>
-            <li>
-              <strong>Operational focus</strong>
-                <span>Reliability, observability, data quality, and practical tradeoffs</span>
-            </li>
-            <li>
-              <strong>Single-point ownership</strong>
-                <span>One accountable engineer from diagnosis to operation, including data analysis</span>
-            </li>
+          <h1>Victor Salgado</h1>
+          <p class="side__role" data-es="Desarrollador full stack · Morelia, México">Full stack developer · Morelia, Mexico</p>
+          <p class="side__line" data-es="Doce años dirigiendo equipos me enseñaron qué se rompe. Ahora escribo el código que <em>aguanta</em>.">Twelve years running teams taught me what breaks. Now I write the code that <em>holds</em>.</p>
+          <nav class="index" aria-label="Primary">
+            <a href="#about" data-es="Perfil">About</a>
+            <a href="#projects" data-es="Trabajo">Work</a>
+            <a href="#testing" data-es="Banco">Bench</a>
+            <a href="#story" data-es="Trayectoria">Path</a>
+            <a href="#contact" data-es="Contacto">Contact</a>
+          </nav>
+        </div>
+        <div class="actions">
+          <a class="button button--solid" href="#contact" data-es="Escríbeme">Write to me</a>
+          <a class="button" href="VictorSalgado_CV_September2026.pdf" download data-es="CV (PDF)">CV (PDF, Spanish)</a>
+          <a class="button" href="https://github.com/Tiggreee">GitHub</a>
+        </div>
+      </header>
+
+      <main id="content">
+        <section class="section" id="about" aria-label="About">
+          <p class="about" data-es="Construyo con <strong>React y TypeScript, Node.js, Java y Spring</strong>. Llevo el trabajo desde la primera pregunta hasta el arreglo en producción, y lo explico en palabras claras, en español o en inglés C2.">
+            I build with <strong>React and TypeScript, Node.js, Java and Spring</strong>. I take the work from the
+            first question to the fix at production time, and I explain it in plain words, in Spanish or C2 English.
+          </p>
+        </section>
+
+        <section class="rule" aria-labelledby="rule-title" data-rule>
+          <h2 id="rule-title" data-es="Intenta sobrevender mi inventario">Try to oversell my inventory</h2>
+          <p class="rule__law" data-es="<code>reserved ≤ on_hand</code>, siempre."><code>reserved ≤ on_hand</code>, always.</p>
+          <dl class="rule__stock">
+            <div><dt>on_hand</dt><dd>8</dd></div>
+            <div><dt>reserved</dt><dd data-reserved>0</dd></div>
+          </dl>
+          <form class="rule__form" data-rule-form>
+            <label for="quantity" data-es="Unidades">Units</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="99" value="3" required />
+            <button class="button button--solid" type="submit" data-es="Reservar">Reserve</button>
+            <button class="button" type="reset" data-es="Reiniciar">Reset</button>
+          </form>
+          <p class="rule__reply" role="status" data-rule-reply data-es="Pide más de lo que hay.">Ask for more than there is.</p>
+          <p class="note" data-es="Un boceto de la regla en el navegador. La real es <a href='#stockreserv'>StockReserv</a>, en Java y Kafka.">
+            A browser sketch of the rule. The real one is <a href="#stockreserv">StockReserv</a>, in Java and Kafka.
+          </p>
+        </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title" data-es="Trabajo que defiendo línea por línea">Work I can defend line by line</h2>
+
+        <article class="sheet" id="stockreserv">
+          <img class="shot" src="assets/work/stockreserv.webp" alt="Stock Reservation Console screen" data-es-alt="Pantalla de la consola de reservas" width="640" height="400" loading="lazy" decoding="async" />
+          <header>
+            <h3>StockReserv</h3>
+            <p data-es="Reservas de inventario que nunca sobrevenden.">Inventory reservations that never oversell.</p>
+          </header>
+          <figure class="visual visual--flow">
+            <figcaption data-es="Una reserva, de punta a punta">A reservation, end to end</figcaption>
+            <ol><li>POST /reservations</li><li data-es="Revisa la regla">Invariant check</li><li>PostgreSQL + outbox</li><li data-es="Evento en Kafka">Kafka event</li></ol>
+          </figure>
+          <dl>
+            <dt data-es="Lo difícil">Hard part</dt>
+            <dd data-es="Seguir siendo correcto con peticiones concurrentes, reintentos del broker y fallas de base de datos: bloqueo optimista, outbox transaccional, inbox idempotente y cola de mensajes fallidos.">Staying correct under concurrent requests, broker retries and database failures: optimistic locking, transactional outbox, idempotent inbox, dead-letter topic.</dd>
+            <dt data-es="Hecho con">Built with</dt>
+            <dd><code>Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · React 19 · TypeScript</code></dd>
+          </dl>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/StockReserv" data-es="Código de StockReserv">StockReserv code</a></p>
+        </article>
+
+        <article class="sheet">
+          <header>
+            <h3>EmpleaTech</h3>
+            <p data-es="El asistente con el que busco mi propio empleo.">The job-search assistant I use for my own search.</p>
+          </header>
+          <figure class="visual visual--flow">
+            <figcaption data-es="Una vacante, de principio a fin">One opening, start to finish</figcaption>
+            <ol><li data-es="Buscar">Find</li><li data-es="Puntuar con evidencia">Score with evidence</li><li data-es="Marcar fraudes">Flag scams</li><li data-es="CV y carta">CV and letter</li><li data-es="Tú envías">You send</li></ol>
+          </figure>
+          <dl>
+            <dt data-es="Lo difícil">Hard part</dt>
+            <dd data-es="Puntuar cada vacante contra un CV citando evidencia, marcar ofertas fraudulentas y llenar formularios desde una extensión de Chrome. Tú revisas y envías.">Scoring each opening against a CV with quoted evidence, flagging scam postings, and filling application forms from a Chrome extension. You review and send.</dd>
+            <dt data-es="Hecho con">Built with</dt>
+            <dd><code>Next.js · React 19 · TypeScript · PostgreSQL · Chrome MV3</code></dd>
+          </dl>
+          <p class="sheet__links">
+            <a href="https://empleatech.site" data-es="EmpleaTech en vivo">EmpleaTech live</a>
+            <a href="https://github.com/Tiggreee/empleatechsite" data-es="Código de EmpleaTech">EmpleaTech code</a>
+          </p>
+        </article>
+
+        <article class="sheet">
+          <header>
+            <h3>SAMLvmDev</h3>
+            <p data-es="Inicio de sesión único corporativo, del lado del proveedor de servicio.">Corporate single sign-on, service provider side.</p>
+          </header>
+          <form class="visual visual--checks" data-saml>
+            <fieldset>
+              <legend data-es="Rompe la aserción: desmarca una validación">Break the assertion: untick a check</legend>
+              <ul>
+              <li><label><input type="checkbox" name="signature" checked /> <span data-es="Firma">Signature</span></label></li>
+              <li><label><input type="checkbox" name="issuer" checked /> <span data-es="Emisor">Issuer</span></label></li>
+              <li><label><input type="checkbox" name="audience" checked /> <span data-es="Audiencia">Audience</span></label></li>
+              <li><label><input type="checkbox" name="window" checked /> <span data-es="Vigencia">Time window</span></label></li>
+              </ul>
+            </fieldset>
+            <p class="note" data-es="En simple: si una sola validación falla, no entras.">In plain words: if a single check fails, you do not get in.</p>
+            <p class="saml__reply" role="status" data-saml-reply>Session created: all four checks passed.</p>
+          </form>
+          <dl>
+            <dt data-es="Lo difícil">Hard part</dt>
+            <dd data-es="Confiar en una aserción solo cuando firma, emisor, audiencia y vigencia cuadran, con rotación de certificados y registro de autenticaciones.">Trusting an assertion only after signature, issuer, audience and time window check out, with certificate rotation and an authentication event log.</dd>
+            <dt data-es="Hecho con">Built with</dt>
+            <dd><code>TypeScript · Fastify · samlify · Redis · PostgreSQL</code></dd>
+          </dl>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/SAMLvmDev" data-es="Código de SAMLvmDev">SAMLvmDev code</a></p>
+        </article>
+
+        <article class="sheet">
+          <header>
+            <h3>Java Maintenance Lab</h3>
+            <p data-es="Donde practico soporte en producción.">Where I practice production support.</p>
+          </header>
+          <figure class="visual visual--log">
+            <figcaption data-es="API de incidentes">Incident API</figcaption>
+            <ol><li>POST /api/incidents</li><li>GET /api/incidents/{id}</li><li>PATCH /api/incidents/{id}/status</li><li>GET /actuator/health</li></ol>
+          </figure>
+          <dl>
+            <dt data-es="Lo difícil">Hard part</dt>
+            <dd data-es="Incidentes con reloj de SLA, marcas de atención y resolución, y endpoints de salud y métricas.">Incidents with an SLA clock, acknowledgment and resolution timestamps, and health and metrics endpoints.</dd>
+            <dt data-es="Hecho con">Built with</dt>
+            <dd><code>Java 8 target · Spring Boot 2.7 · Spring Data JPA · H2 · Actuator</code></dd>
+          </dl>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/java-maintenance-lab" data-es="Código del Maintenance Lab">Maintenance Lab code</a></p>
+        </article>
+
+        <h3 class="also__title" data-es="También entregué">Also shipped</h3>
+        <ul class="also">
+          <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Facturación CFDI 4.0 para un negocio en operación">CFDI 4.0 invoicing for an operating business</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación full stack con autenticación y APIs REST">Full stack app with authentication and REST APIs</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Un prompt, varios modelos, lado a lado">One prompt, several models, side by side</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Texto largo a PDF listo para imprimir, en el navegador">Long text to print-ready PDF in the browser</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Controles en tiempo real con la Web Audio API">Real-time controls with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/road.webp" alt="The Road screen" data-es-alt="Pantalla de The Road" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/The_Road/">The Road</a><span data-es="Experimentos de composición y dirección visual">Layout and visual direction experiments</span><a href="https://github.com/Tiggreee/The_Road" aria-label="The Road code" data-es="Código">Code</a></li>
+        </ul>
+        <div class="lately" data-lately hidden>
+          <h3 class="also__title" data-es="Lo último en GitHub">Lately on GitHub</h3>
+          <ul></ul>
+        </div>
+      </section>
+
+      <section class="section" id="testing" aria-labelledby="testing-title">
+        <h2 id="testing-title" data-es="En el banco de pruebas">On the bench</h2>
+        <p class="section__intro" data-es="También desarmo hardware, lo pongo a trabajar y anoto lo que falla.">I also take hardware apart, run it, and write down what failed.</p>
+        <article class="sheet">
+          <img class="shot" src="assets/work/egpu.webp" alt="GTX 1630 mounted on the eGPU dock" data-es-alt="GTX 1630 montada en la base eGPU" width="640" height="400" loading="lazy" decoding="async" />
+          <header>
+            <h3 data-es="Una GTX 1630 en una base eGPU, corriendo IA local">A GTX 1630 on an eGPU dock, running local AI</h3>
+            <p data-es="Piezas baratas, números medidos.">Cheap parts, measured numbers.</p>
+          </header>
+          <dl>
+            <dt data-es="Resultado">Result</dt>
+            <dd data-es="Imagen de 768 × 768, 50 pasos, unos 259 s. Con VRAM, relojes, consumo y temperaturas.">768 × 768 image, 50 steps, about 259 s. VRAM, clocks, power and temperatures recorded.</dd>
+            <dt data-es="Qué falló">What broke</dt>
+            <dd data-es="Un error de CUDA tras una corrida larga, un encendido confuso y un rompecabezas de cables.">A CUDA crash after a long run, confusing power behavior and a cabling puzzle.</dd>
+          </dl>
+          <p class="sheet__links">
+            <a href="testing/aoostar-ag03-gtx1630.html" data-es="Reporte completo (en inglés)">Full write-up</a>
+            <a href="https://www.reddit.com/r/gpu/s/vYTOiM1RcV" data-es="Hilo en Reddit">Reddit thread</a>
+          </p>
+        </article>
+      </section>
+
+      <section class="section" id="story" aria-labelledby="story-title">
+        <h2 id="story-title" data-es="Cómo llegué aquí">How I got here</h2>
+        <ol class="path">
+          <li><time data-es="2012 a 2024">2012 to 2024</time><p data-es="<strong>Dirigí equipos de operación bilingües.</strong> Procesos, seguimiento y explicar lo técnico a quien no lo es."><strong>Led bilingual operations teams.</strong> Process, follow-through, and explaining technical things to people who are not technical.</p></li>
+          <li><time data-es="2024 a hoy">2024 to now</time><p data-es="<strong>Desarrollador full stack independiente.</strong> Trabajo para clientes, del requerimiento al soporte en producción."><strong>Independent full stack developer.</strong> Client work from requirement to production support.</p></li>
+          <li><time data-es="2025 a 2026">2025 to 2026</time><p data-es="<strong>Programa full stack de TripleTen.</strong> Más de 40 despliegues de TriApp."><strong>TripleTen full stack program.</strong> More than 40 deployments of TriApp.</p></li>
+          <li><time>2026</time><p data-es="<strong>Ruta de análisis de datos de Oracle Academy.</strong> 270 horas de diseño de bases de datos y SQL."><strong>Oracle Academy data analysis path.</strong> 270 hours of database design and SQL.</p></li>
+        </ol>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title" data-es="Cuéntame qué se está rompiendo">Tell me what is breaking</h2>
+          <p class="section__intro" data-es="Tiempo completo o por contrato, remoto, en horario de Estados Unidos y Latinoamérica.">Full time or contractor, remote, US and Latin America hours.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:tiggreee@vmdev.lat">tiggreee@vmdev.lat</a></li>
+            <li><a href="https://www.linkedin.com/in/victor-salgado-fullstack">LinkedIn</a></li>
+            <li><a href="https://wa.me/524341696576">WhatsApp +52 434 169 6576</a></li>
           </ul>
         </div>
+        <form class="contact-form" data-contact data-api-url="https://api.vmdev.lat/api/contact">
+          <input class="input--hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="nombre" data-es="Nombre">Name</label>
+          <input class="input" id="nombre" name="nombre" autocomplete="name" maxlength="120" required />
+          <label for="email" data-es="Correo">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="160" required />
+          <label for="idea" data-es="El puesto o proyecto">The role or project</label>
+          <textarea class="input" id="idea" name="idea" rows="5" maxlength="1600" required></textarea>
+          <button class="button button--solid" type="submit" data-es="Enviar mensaje">Send message</button>
+          <p class="note" role="status" data-contact-status></p>
+        </form>
       </section>
-
-      <section class="section container" id="projects">
-        <div class="section__head">
-          <p class="eyebrow">FEATURED PROJECTS</p>
-          <h2>Six shipped projects with live demos</h2>
-          <p class="section__intro">
-            Each card links to a public demo first, then the GitHub repository.
-          </p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <p class="project-card__meta">WEB APP · INVOICING · GITHUB PAGES</p>
-            <h3>FacturAutentico</h3>
-            <p>CFDI 4.0 workflow designed to reduce capture errors and accelerate admin operations.</p>
-            <ul>
-              <li>React + Vite frontend.</li>
-              <li>Guided UX for tax-focused data entry.</li>
-              <li>Deployed static demo on GitHub Pages.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Lowered capture errors and increased consistency for invoice processing steps.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tiggreee.github.io/FacturAutentico/" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/FacturAutentico"
-                target="_blank"
-                rel="noopener"
-                aria-label="FacturAutentico code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <p class="project-card__meta">TOOLING · WEB AUDIO · GITHUB PAGES</p>
-            <h3>Webqualizer</h3>
-            <p>Web audio interface demo focused on interaction fidelity and performance.</p>
-            <ul>
-              <li>JavaScript + Web Audio API.</li>
-              <li>Real-time controls with clear feedback loops.</li>
-              <li>Static demo on GitHub Pages.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Validated responsive interaction patterns for low-latency media controls.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tiggreee.github.io/Webqualizer/" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/Webqualizer"
-                target="_blank"
-                rel="noopener"
-                aria-label="Webqualizer code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <p class="project-card__meta">FRONTEND · EXPERIMENTAL · GITHUB PAGES</p>
-            <h3>The_Road</h3>
-            <p>Concept-driven HTML experience exploring multiple visual directions and layout ideas.</p>
-            <ul>
-              <li>Static site, fast loads, focused presentation.</li>
-              <li>Iterative UI experiments in one repository.</li>
-              <li>Live on GitHub Pages.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Demonstrates breadth of UI iteration without a heavy framework.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tiggreee.github.io/The_Road/" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/The_Road"
-                target="_blank"
-                rel="noopener"
-                aria-label="The_Road code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <p class="project-card__meta">SPA · REACT · VERCEL</p>
-            <h3>TriApp-Frontend</h3>
-            <p>React single-page application deployed to Vercel with client-side routing and dedicated feature routes.</p>
-            <ul>
-              <li>Production-style frontend hosting.</li>
-              <li>Companion backend repo for API routes where applicable.</li>
-              <li>Public URL via Vercel project settings.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Shows shipping a routed SPA with a production deployment path.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tri-app-frontend.vercel.app" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/TriApp-Frontend"
-                target="_blank"
-                rel="noopener"
-                aria-label="TriApp-Frontend code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <p class="project-card__meta">TOOLING · PDF · GITHUB PAGES</p>
-            <h3>AIOutputtoPDFweb</h3>
-            <p>Classic Draft Printer — paste long-form AI output, tune layout, export print-ready PDF in the browser.</p>
-            <ul>
-              <li>Client-side document formatting workflow.</li>
-              <li>No server required for the demo path.</li>
-              <li>Hosted on GitHub Pages.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Practical utility for repeatable document export from chat-style content.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tiggreee.github.io/AIOutputtoPDFweb/" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/AIOutputtoPDFweb"
-                target="_blank"
-                rel="noopener"
-                aria-label="AIOutputtoPDFweb code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-
-          <article class="project-card">
-            <p class="project-card__meta">FULL STACK · API INTEGRATION · GITHUB PAGES</p>
-            <h3>TripleIApp (TriIA)</h3>
-            <p>Multi-model comparison arena: send one prompt, evaluate responses side-by-side with session metrics.</p>
-            <ul>
-              <li>Parallel API calls and responsive results layout.</li>
-              <li>Benchmark-oriented UX (latency, tokens, voting).</li>
-              <li>Front-end deployed on GitHub Pages (API keys are yours).</li>
-            </ul>
-            <p class="project-card__impact"><strong>Impact:</strong> Shows asynchronous orchestration and credible UX for concurrent requests.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="https://tiggreee.github.io/TripleIApp/" target="_blank" rel="noopener">Live demo</a>
-              <a
-                class="button button--ghost"
-                href="https://github.com/Tiggreee/TripleIApp"
-                target="_blank"
-                rel="noopener"
-                aria-label="TripleIApp code on GitHub"
-                >Code</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section--alt" id="value">
-        <div class="container">
-          <div class="section__head">
-            <p class="eyebrow">WHY HIRE ME</p>
-            <h2>Why engineering teams hire me</h2>
-          </div>
-          <div class="value-grid">
-            <article>
-              <h3>Product mindset</h3>
-              <p>I prioritize user value, operational clarity, and practical outcomes.</p>
-            </article>
-            <article>
-              <h3>End-to-end ownership</h3>
-              <p>I cover frontend, backend, data, and deployment with continuity.</p>
-            </article>
-            <article>
-              <h3>Strong communication</h3>
-              <p>I document decisions clearly and collaborate effectively across teams.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--alt" id="stack">
-        <div class="container split">
-          <div>
-            <p class="eyebrow">STACK & CAPABILITIES</p>
-            <h2>Technology choices aligned with delivery</h2>
-            <p>
-              I choose tools based on reliability, delivery speed, and long-term maintenance.
-            </p>
-          </div>
-            <div class="chips">
-            <span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span
-              ><span>PostgreSQL</span><span>SQL</span><span>Data Analysis</span><span>APIs REST</span><span>Auth</span><span>Deploy</span><span>Testing</span>
-              <span>Automation</span><span>Observability</span><span>Oracle Academy Data Analysis</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section container" id="process">
-        <div class="section__head">
-          <p class="eyebrow">WORKFLOW</p>
-          <h2>How I execute projects</h2>
-        </div>
-        <div class="process">
-          <article>
-            <h3>01 · Discovery</h3>
-            <p>Frame the business problem, map constraints, and define measurable outcomes.</p>
-          </article>
-          <article>
-            <h3>02 · Build</h3>
-            <p>Design architecture and ship implementation in short iterations with clear checkpoints.</p>
-          </article>
-          <article>
-            <h3>03 · Launch</h3>
-            <p>Deploy, monitor behavior, resolve incidents, and stabilize operations.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section--alt" id="engineering">
-        <div class="container">
-          <div class="section__head">
-            <p class="eyebrow">ENGINEERING SIGNALS</p>
-            <h2>Delivery standards backed by code</h2>
-          </div>
-          <div class="signals">
-            <article>
-              <h3>Security baseline</h3>
-              <p>API protected with Helmet, CORS allowlist, and request rate limiting.</p>
-            </article>
-            <article>
-              <h3>Quality gate</h3>
-              <p>Automated CI runs checks and build validation on every push and pull request.</p>
-            </article>
-            <article>
-              <h3>Operational resilience</h3>
-              <p>Contact flow supports API delivery plus mail fallback to avoid losing inbound leads.</p>
-            </article>
-            <article>
-              <h3>Production-minded data</h3>
-              <p>PostgreSQL persistence with SSL-aware configuration and strict payload validation.</p>
-            </article>
-            <article>
-              <h3>Auditable delivery proof</h3>
-              <p>Public delivery trail active since 2026-02 with 66 tracked commits, 6 live demos, and reproducible ATS CV generation from source-controlled HTML.</p>
-            </article>
-            <article>
-              <h3>Applied AI with human ownership</h3>
-              <p>AI is used to accelerate drafting, refactoring, and QA support, while final architecture, risk decisions, and production accountability remain fully human-owned.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section container" id="testing">
-        <div class="section__head">
-          <p class="eyebrow">HARDWARE &amp; AI TESTING</p>
-          <h2>Hands-on hardware and local-AI testing</h2>
-          <p class="section__intro">
-            Beyond web delivery, I run structured hardware and local-AI tests: real workloads, measured numbers,
-            and honest notes on what breaks. Same engineering discipline, applied to metal.
-          </p>
-        </div>
-        <div class="projects-grid">
-          <article class="project-card">
-            <p class="project-card__meta">EGPU &middot; LOCAL AI &middot; COMFYUI</p>
-            <h3>AOOSTAR AG03 eGPU + GTX 1630 for local AI</h3>
-            <p>Field test of a budget eGPU dock plus a low-end GPU driving Stable Diffusion on a mini PC.</p>
-            <ul>
-              <li>768 x 768 image, 50 steps, ~259 s on a GTX 1630 over the dock.</li>
-              <li>Full metrics: VRAM, clocks, power, thermals, and s/it.</li>
-              <li>Honest failure notes: CUDA errors, power quirks, and cabling.</li>
-            </ul>
-            <p class="project-card__impact"><strong>Takeaway:</strong> A bottom-tier GPU can still do real local-AI work on an eGPU dock when you test instead of assume.</p>
-            <div class="project-card__links">
-              <a class="button button--solid" href="testing/aoostar-ag03-gtx1630.html">Full write-up</a>
-              <a class="button button--ghost" href="https://www.reddit.com/r/gpu/s/vYTOiM1RcV" target="_blank" rel="noopener">Discussion on Reddit</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section--alt" id="story">
-        <div class="container split">
-          <div>
-            <p class="eyebrow">PROFESSIONAL STORY</p>
-            <h2>Execution-first engineering path</h2>
-            <p>
-              I focus on solving concrete business problems with usable, maintainable software.
-            </p>
-            <p>
-              Every release aims to improve operations and leave a stronger technical baseline.
-            </p>
-          </div>
-          <div class="timeline">
-            <article>
-              <span>2025</span>
-              <h3>Full stack foundation</h3>
-              <p>Consolidated frontend, backend, and API delivery with functional products.</p>
-            </article>
-            <article>
-              <span>2026</span>
-              <h3>Operational products</h3>
-              <p>Focused on monitoring, invoicing, and process-oriented systems.</p>
-            </article>
-            <article>
-              <span>Now</span>
-              <h3>Open to US opportunities</h3>
-              <p>Available for remote/hybrid frontend or full stack roles.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--contact" id="contact">
-        <div class="container contact-grid">
-          <div>
-            <p class="eyebrow">CONTACT</p>
-            <h2>Hiring now? Let's talk.</h2>
-            <p>
-              I am available for remote US teams in frontend or full stack engineering, with contractor/B2B collaboration options.
-            </p>
-            <ul class="contact-list">
-              <li>Email: <strong>tiggreee@vmdev.lat</strong></li>
-              <li>GitHub: <strong>@Tiggreee</strong></li>
-              <li>LinkedIn: <strong><a href="https://www.linkedin.com/in/victor-salgado-fullstack" target="_blank" rel="noopener">/in/victor-salgado-fullstack</a></strong></li>
-              <li>Phone: <strong>+52 434 169 6576</strong></li>
-              <li>WhatsApp: <strong><a href="https://wa.me/524341696576" target="_blank" rel="noopener">+524341696576</a></strong></li>
-              <li>Availability: <strong>Immediate / Remote</strong></li>
-              <li>Engagement: <strong>Contractor / B2B</strong></li>
-              <li>Timezone overlap: <strong>US / LatAm</strong></li>
-              <li>Scope ownership: <strong>Problem -> System -> Process -> Operation</strong></li>
-            </ul>
-          </div>
-          <form class="contact-form" data-contact data-api-url="https://api.vmdev.lat/api/contact">
-            <input class="input input--hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <input class="input" type="text" name="nombre" placeholder="Name" required />
-            <input class="input" type="email" name="email" placeholder="Email" required />
-            <textarea class="input" name="idea" rows="5" placeholder="Tell me about the role or project" required></textarea>
-            <button class="button button--solid" type="submit">Send message</button>
-          </form>
-        </div>
-      </section>
-    </main>
-
     <footer class="footer">
-      <p>vmDev · Full Stack Portfolio</p>
-      <p>Built by Victor Salgado (vmDev).</p>
+      <p>Victor Salgado · vmDev</p>
+      <p data-es="HTML, CSS y JavaScript sin frameworks. <a href='https://github.com/Tiggreee/vmDevWeb'>Lee el código</a>.">Plain HTML, CSS and JavaScript. <a href="https://github.com/Tiggreee/vmDevWeb">Read the source</a>.</p>
     </footer>
+      </main>
+    </div>
 
-    <div class="toast" data-toast role="status" aria-live="polite">Done</div>
     <script src="main.js" defer></script>
   </body>
 </html>

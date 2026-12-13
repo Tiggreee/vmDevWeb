@@ -1,276 +1,241 @@
-document.documentElement.classList.add('js');
+const API_TIMEOUT_MS = 8000;
 
-const menuToggle = document.querySelector('[data-menu-toggle]');
-const nav = document.querySelector('[data-nav]');
-const scrollLinks = document.querySelectorAll('a[href^="#"]');
-const scrollSections = document.querySelectorAll('main section[id]');
-const contactForm = document.querySelector('[data-contact]');
-const toast = document.querySelector('[data-toast]');
-const heroContent = document.querySelector('.hero__content');
+// Language: English is the markup; Spanish sits next to it in data-es attributes.
+const translatable = [...document.querySelectorAll('[data-es]')].map((element) => ({
+  element,
+  en: element.innerHTML,
+  es: element.dataset.es,
+}));
+const images = [...document.querySelectorAll('[data-es-alt]')].map((element) => ({
+  element,
+  en: element.alt,
+  es: element.dataset.esAlt,
+}));
+const langToggle = document.querySelector('[data-lang-toggle]');
 
-let toastTimer = null;
+const t = (en, es) => (document.documentElement.lang === 'es' ? es : en);
 
-const motionPrefs = window.matchMedia('(prefers-reduced-motion: reduce)');
-const prefersReducedMotion = motionPrefs.matches;
-const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+const setLanguage = (lang) => {
+  document.documentElement.lang = lang;
+  translatable.forEach(({ element, ...text }) => { element.innerHTML = text[lang]; });
+  images.forEach(({ element, ...text }) => { element.alt = text[lang]; });
 
-const syncScrollDepth = () => {
-  if (prefersReducedMotion) {
-    return;
+  if (langToggle) {
+    // The button is written in the language it switches to.
+    langToggle.textContent = t('ES', 'EN');
+    langToggle.lang = t('es', 'en');
+    langToggle.setAttribute('aria-label', t('Ver en español', 'View in English'));
   }
-  document.documentElement.style.setProperty('--scroll-y', `${window.scrollY}px`);
+
+  document.dispatchEvent(new Event('languagechanged'));
 };
 
-let scrollDepthTick = false;
-window.addEventListener(
-  'scroll',
-  () => {
-    if (prefersReducedMotion) {
-      return;
+if (langToggle) {
+  langToggle.addEventListener('click', () => {
+    const lang = t('es', 'en');
+    // Cross-fade where the browser supports it; the swap works the same without it.
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => setLanguage(lang));
+    } else {
+      setLanguage(lang);
     }
-    if (scrollDepthTick) {
-      return;
-    }
-    scrollDepthTick = true;
-    requestAnimationFrame(() => {
-      syncScrollDepth();
-      scrollDepthTick = false;
-    });
-  },
-  { passive: true }
-);
-syncScrollDepth();
+  });
+}
 
-const initSectionReveals = () => {
-  const sections = document.querySelectorAll('main section:not(.hero)');
-  if (!sections.length) {
-    return;
-  }
+// The stock rule: a browser sketch of the StockReserv invariant, reserved <= on_hand.
+const ON_HAND = 8;
 
-  const revealAll = () => {
-    sections.forEach((section) => section.classList.add('is-revealed'));
+const ruleForm = document.querySelector('[data-rule-form]');
+const reservedOutput = document.querySelector('[data-reserved]');
+const ruleReply = document.querySelector('[data-rule-reply]');
+
+if (ruleForm && reservedOutput && ruleReply) {
+  let reserved = 0;
+
+  const show = (message, rejected = false) => {
+    reservedOutput.textContent = String(reserved);
+    ruleReply.textContent = message;
+    ruleReply.classList.toggle('is-rejected', rejected);
   };
 
-  if (!('IntersectionObserver' in window) || prefersReducedMotion) {
-    revealAll();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -8% 0px' }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-};
-
-initSectionReveals();
-
-const showToast = (message, type = 'success') => {
-  if (!toast) {
-    return;
-  }
-
-  toast.textContent = message;
-  toast.classList.toggle('is-error', type === 'error');
-  toast.classList.add('is-visible');
-
-  if (toastTimer) {
-    clearTimeout(toastTimer);
-  }
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('is-visible');
-    toast.classList.remove('is-error');
-  }, 2400);
-};
-
-if (menuToggle && nav) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-}
-
-const syncHeaderState = () => {
-  const header = document.querySelector('.site-header');
-  if (!header) {
-    return;
-  }
-
-  header.classList.toggle('is-scrolled', window.scrollY > 16);
-};
-
-syncHeaderState();
-window.addEventListener('scroll', syncHeaderState, { passive: true });
-
-if (heroContent) {
-  requestAnimationFrame(() => {
-    heroContent.classList.add('is-ready');
-  });
-}
-
-scrollLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    const href = link.getAttribute('href');
-    if (!href || !href.startsWith('#')) {
-      return;
-    }
-
-    const target = document.querySelector(href);
-    if (!target) {
-      return;
-    }
-
+  ruleForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    target.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+    const quantity = Math.trunc(Number(ruleForm.elements.quantity.value));
+    const available = ON_HAND - reserved;
 
-    if (nav && nav.classList.contains('is-open')) {
-      nav.classList.remove('is-open');
-      if (menuToggle) {
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
+    if (quantity > available) {
+      show(t(
+        `409 INSUFFICIENT_STOCK: you asked for ${quantity}, there are ${available}. Nothing changed.`,
+        `409 INSUFFICIENT_STOCK: pediste ${quantity}, hay ${available}. No cambió nada.`,
+      ), true);
+      return;
     }
+
+    reserved += quantity;
+    show(t(
+      `201 Created: ${quantity} reserved, ${ON_HAND - reserved} still available.`,
+      `201 Created: ${quantity} reservadas, quedan ${ON_HAND - reserved}.`,
+    ));
   });
-});
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        scrollLinks.forEach((link) => {
-          const href = link.getAttribute('href');
-          if (!href || !href.startsWith('#')) {
-            return;
-          }
-          link.classList.toggle('is-active', href === `#${entry.target.id}`);
-        });
-      });
-    },
-    { threshold: 0.52 }
-  );
-
-  scrollSections.forEach((section) => observer.observe(section));
+  ruleForm.addEventListener('reset', () => {
+    reserved = 0;
+    show(t('Ask for more than there is.', 'Pide más de lo que hay.'));
+  });
 }
 
-if (contactForm) {
-  const firstInput = contactForm.querySelector('input[name="nombre"]');
-  const section = document.querySelector('#contact');
-  if (firstInput && section) {
-    section.addEventListener('click', (event) => {
-      if (event.target.closest('.contact-form')) {
+// The SAML sketch: a session exists only if every check on the assertion passes.
+const samlForm = document.querySelector('[data-saml]');
+const samlReply = document.querySelector('[data-saml-reply]');
+
+if (samlForm && samlReply) {
+  const render = () => {
+    const failed = samlForm.querySelector('input:not(:checked)');
+    samlReply.classList.toggle('is-rejected', Boolean(failed));
+
+    if (!failed) {
+      samlReply.textContent = t('Session created: all four checks passed.', 'Sesión creada: pasaron las cuatro validaciones.');
+      return;
+    }
+
+    const check = failed.nextElementSibling.textContent;
+    samlReply.textContent = t(`401 Rejected at ${check}. No session.`, `401 Rechazada en ${check}. No hay sesión.`);
+  };
+
+  samlForm.addEventListener('change', render);
+  document.addEventListener('languagechanged', render);
+  render();
+}
+
+// Lately on GitHub: asked only when the visitor gets near it; stays hidden if GitHub does not answer.
+const lately = document.querySelector('[data-lately]');
+const REPOS_URL = 'https://api.github.com/users/Tiggreee/repos?sort=pushed&per_page=12';
+
+if (lately) {
+  let repos = [];
+
+  const render = () => {
+    const format = new Intl.DateTimeFormat(t('en-US', 'es-MX'), { month: 'short', day: 'numeric', year: 'numeric' });
+
+    lately.querySelector('ul').replaceChildren(...repos.map((repo) => {
+      const link = Object.assign(document.createElement('a'), { href: repo.html_url, textContent: repo.name });
+      const date = Object.assign(document.createElement('time'), {
+        dateTime: repo.pushed_at,
+        textContent: format.format(new Date(repo.pushed_at)),
+      });
+      const item = document.createElement('li');
+      item.append(link, date);
+      return item;
+    }));
+    lately.hidden = repos.length === 0;
+  };
+
+  const load = async () => {
+    try {
+      const response = await fetch(REPOS_URL, { signal: AbortSignal.timeout(API_TIMEOUT_MS) });
+      if (!response.ok) {
         return;
       }
-      firstInput.focus();
-    });
-  }
+      const all = await response.json();
+      repos = all.filter((repo) => !repo.fork && repo.name !== 'Tiggreee').slice(0, 4);
+      render();
+    } catch {
+      // Optional block: the page is complete without it.
+    }
+  };
+
+  // The block is hidden until it has data, so watch the section that holds it.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      load();
+    }
+  }, { rootMargin: '200px' });
+
+  observer.observe(lately.closest('section'));
+  document.addEventListener('languagechanged', render);
 }
 
-const isValidContactPayload = ({ nombre, email, idea }) => {
-  if (!nombre || !email || !idea) {
-    return false;
-  }
-  if (nombre.length > 120 || email.length > 160 || idea.length > 1600) {
-    return false;
-  }
-  return true;
-};
+// Contact: try the API, fall back to the visitor's mail app.
+const EMAIL = 'tiggreee@vmdev.lat';
 
-const sendContactToApi = async (payload) => {
-  if (!contactForm) {
-    return false;
-  }
+const contactForm = document.querySelector('[data-contact]');
+const contactStatus = document.querySelector('[data-contact-status]');
 
-  const apiUrl = (contactForm.dataset.apiUrl || '').trim();
-  if (!apiUrl) {
-    return false;
-  }
-
+const sendToApi = async (url, payload) => {
   try {
-    const response = await fetch(apiUrl, {
+    const response = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
-
     return response.ok;
-  } catch (_error) {
+  } catch {
     return false;
   }
 };
 
-if (contactForm) {
+const openMailApp = ({ nombre, email, idea }) => {
+  const subject = encodeURIComponent(`New portfolio contact: ${nombre}`);
+  const body = encodeURIComponent(`Name: ${nombre}\nEmail: ${email}\n\n${idea}`);
+  window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+};
+
+if (contactForm && contactStatus) {
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const fields = Array.from(contactForm.querySelectorAll('.input:not(.input--hp)'));
-    fields.forEach((field) => field.classList.remove('is-invalid'));
-
-    let hasError = false;
-    fields.forEach((field) => {
-      if (!field.checkValidity()) {
-        field.classList.add('is-invalid');
-        hasError = true;
-      }
-    });
-
-    if (hasError) {
-      showToast('Please fill required fields', 'error');
+    const { website, ...payload } = Object.fromEntries(new FormData(contactForm));
+    if (website) {
       return;
     }
 
-    const botField = contactForm.querySelector('input[name="website"]');
-    if (botField && botField.value.trim() !== '') {
-      showToast('Submission blocked', 'error');
-      return;
-    }
+    const button = contactForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    contactStatus.textContent = t('Sending…', 'Enviando…');
 
-    const payload = {
-      nombre: (contactForm.querySelector('input[name="nombre"]')?.value || '').trim(),
-      email: (contactForm.querySelector('input[name="email"]')?.value || '').trim(),
-      idea: (contactForm.querySelector('textarea[name="idea"]')?.value || '').trim()
-    };
+    const delivered = await sendToApi(contactForm.dataset.apiUrl, payload);
+    button.disabled = false;
 
-    if (!isValidContactPayload(payload)) {
-      showToast('Check field formats', 'error');
-      return;
-    }
-
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
-    }
-
-    const deliveredByApi = await sendContactToApi(payload);
-
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Send message';
-    }
-
-    if (deliveredByApi) {
+    if (delivered) {
       contactForm.reset();
-      showToast('Message received.');
+      contactStatus.textContent = t('Message received. I will answer by email.', 'Mensaje recibido. Respondo por correo.');
       return;
     }
 
-    const subject = encodeURIComponent(`New portfolio contact - ${payload.nombre}`);
-    const body = encodeURIComponent(`Name: ${payload.nombre}\nEmail: ${payload.email}\n\nMessage:\n${payload.idea}`);
-    window.location.href = `mailto:tiggreee@vmdev.lat?subject=${subject}&body=${body}`;
-    contactForm.reset();
-    showToast('Opening your mail app.');
+    // The text stays in the form so nothing is lost if no mail app opens.
+    openMailApp(payload);
+    contactStatus.textContent = t(
+      `Opening your mail app. If nothing opens, write to ${EMAIL}.`,
+      `Abriendo tu correo. Si no se abre, escribe a ${EMAIL}.`,
+    );
   });
 }
+
+// Depth: the blurred mark follows a mouse. Skipped on touch and reduced motion.
+if (window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  const root = document.documentElement.style;
+
+  window.addEventListener('pointermove', ({ clientX, clientY }) => {
+    root.setProperty('--drift-x', `${(window.innerWidth / 2 - clientX) / 30}px`);
+    root.setProperty('--drift-y', `${(window.innerHeight / 2 - clientY) / 30}px`);
+  }, { passive: true });
+}
+
+// Side index: mark the section that is crossing the middle of the screen.
+const indexLinks = document.querySelectorAll('.index a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+    indexLinks.forEach((link) => {
+      if (link.hash === `#${target.id}`) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+
+document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
