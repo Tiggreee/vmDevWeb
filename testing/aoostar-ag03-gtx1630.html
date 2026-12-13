@@ -5,68 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Field test of the AOOSTAR AG03 eGPU dock with a low-end GTX 1630 running local AI (Stable Diffusion / ComfyUI) on a GEM12+ Pro mini PC. Real metrics and honest failure notes."
+      content="Field evaluation of the AOOSTAR AG03 eGPU dock with an entry-level GTX 1630 running local AI inference (Stable Diffusion, ComfyUI) on a GEM12+ Pro mini PC: measurements and documented failures."
     />
     <meta name="theme-color" content="#100e11" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="AOOSTAR AG03 eGPU + GTX 1630: local AI on a budget stack" />
+    <meta property="og:title" content="AOOSTAR AG03 eGPU + GTX 1630: local AI under a constrained budget" />
     <meta
       property="og:description"
-      content="A bottom-tier GPU on an eGPU dock rendered a 768x768, 50-step image in ~259s. Full metrics, workflow, and what broke."
+      content="An entry-level GPU on an eGPU dock produced a 768x768, 50-step image in about 259 s. Measurements, method and observed failures."
     />
     <meta property="og:image" content="https://tiggreee.github.io/vmDevWeb/assets/testing/1_hero_gtx_on_dock.jpg" />
     <link rel="canonical" href="https://tiggreee.github.io/vmDevWeb/testing/aoostar-ag03-gtx1630.html" />
     <title>AOOSTAR AG03 eGPU + GTX 1630 testing | vmDev</title>
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-180.png" />
+    <link rel="preload" href="../assets/fonts/shoulders-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <header class="site-header is-scrolled">
+    <header class="site-header">
       <a class="brand" href="../index.html" aria-label="vmDev home">
         <img src="../assets/vm.svg" alt="vmDev home" width="141" height="40" />
       </a>
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="../index.html#testing">Bench</a>
-        <a class="button button--ghost" href="../index.html">Back to portfolio</a>
+        <a href="../index.html#testing">Laboratory</a>
+        <a class="button" href="../index.html">Return to portfolio</a>
       </nav>
     </header>
 
     <main id="content">
       <section class="section container article-header">
-        <p class="eyebrow">HARDWARE &amp; AI TESTING</p>
-        <h1>AOOSTAR AG03 eGPU + GTX 1630: local AI on a budget stack</h1>
-        <p class="lead">
-          A field test of a budget external-GPU dock and a bottom-tier GeForce GTX 1630, driving Stable Diffusion
-          (ComfyUI) on an AOOSTAR GEM12+ Pro mini PC. The goal was not raw power. It was to find out whether this
-          compact stack could do real local-AI work instead of just looking useful on paper.
+        <p>HARDWARE AND AI: TECHNICAL NOTE</p>
+        <h1>AOOSTAR AG03 eGPU + GTX 1630: local AI inference under a constrained budget</h1>
+        <p>
+          Field evaluation of a low-cost external GPU dock paired with an entry-level GeForce GTX 1630, executing Stable
+          Diffusion (ComfyUI) on an AOOSTAR GEM12+ Pro mini PC. The objective was not to quantify peak performance but to
+          determine whether this compact configuration sustains practical local inference.
         </p>
         <p class="article-meta">eGPU &middot; Local AI &middot; ComfyUI &middot; July 2026</p>
         <div class="hero__actions">
           <a class="button button--solid" href="https://www.reddit.com/r/gpu/s/vYTOiM1RcV" target="_blank" rel="noopener"
-            >Read the community thread on Reddit</a
+            >Community discussion on Reddit</a
           >
-          <a class="button button--ghost-light" href="../index.html#testing">Back to portfolio</a>
+          <a class="button" href="../index.html#testing">Return to portfolio</a>
         </div>
       </section>
 
       <section class="section container">
         <div class="article-body">
-          <h2>The setup</h2>
+          <h2>Experimental setup</h2>
           <ul>
             <li>Dock: AOOSTAR AG03 eGPU dock</li>
             <li>Host: AOOSTAR GEM12+ Pro mini PC (Ryzen 7 PRO 8845HS, Radeon 780M iGPU)</li>
             <li>GPU under test: MSI GeForce GTX 1630 Ventus XS 4G OC</li>
-            <li>Previously attempted: Radeon RX 6700 XT (never became a realistic match on this dock)</li>
+            <li>Discarded candidate: Radeon RX 6700 XT (not viable on this dock)</li>
             <li>32 GB RAM, Windows 11, ComfyUI Windows portable NVIDIA/CUDA build (embedded Python 3.13.12)</li>
           </ul>
 
           <h2>Results</h2>
           <p>
-            Cross-checked between Task Manager, the NVIDIA panel, and the ComfyUI console, a single 768 x 768 image at
-            50 steps finished in roughly 259 to 262 seconds, or about four minutes and twenty seconds. For a card at the
-            bottom of the modern GPU ladder, that is better than I expected.
+            Timing was cross-checked across Task Manager, the NVIDIA panel and the ComfyUI console. A single 768 x 768
+            image at 50 steps completed in approximately 259 to 262 seconds (about four minutes and twenty seconds), above
+            the prior expectation for an entry-level card.
           </p>
           <table class="metric-table">
             <tbody>
@@ -81,86 +83,85 @@
             </tbody>
           </table>
 
-          <h2>What I ran</h2>
+          <h2>Method</h2>
           <p>
-            The workflow was intentionally simple: an SD1.x txt2img graph at 768 x 768, 50 steps, batch size 1, no
-            LoRAs, no refiner, no upscalers. ComfyUI loaded the VAE on cuda:0, staged the base model and the
-            AutoencoderKL with dynamic VRAM loading, and ran cleanly from 0/50 to 50/50 once I fixed a missing output
-            node (the classic prompt_no_outputs mistake).
+            The workflow was deliberately minimal: an SD 1.x text-to-image graph at 768 x 768, 50 steps, batch size 1,
+            without LoRAs, refiner or upscalers. ComfyUI loaded the VAE on cuda:0, staged the base model and the
+            AutoencoderKL with dynamic VRAM loading, and completed all 50 steps once a missing output node was corrected
+            (prompt_no_outputs).
           </p>
 
-          <h2>What broke, and what I learned</h2>
+          <h2>Observed failures</h2>
           <p>
-            After a successful long run, a later prompt crashed with a CUDA "unknown error" pointing at
-            torch.cuda.synchronize() and cache cleanup. That usually means the CUDA / PyTorch / driver stack landed in a
-            bad state, not that the graph became invalid. One crash happened right after I touched the back of the card
-            while it was powered and under load, so the lesson stuck: once the dock is live, hands off the card and the
-            cables.
+            After a successful extended run, a subsequent prompt terminated with a CUDA "unknown error" originating in
+            torch.cuda.synchronize() and cache cleanup. This signature usually indicates that the CUDA, PyTorch and driver
+            stack entered an inconsistent state rather than that the graph became invalid. One failure followed physical
+            contact with the rear of the card while it was powered and under load; the resulting operating rule is that
+            neither card nor cables are handled while the dock is live.
           </p>
           <p>
-            Two more honest notes. Power behavior is not obvious; a button that does not feel like a main switch ends up
-            acting like one, and I had to adjust BIOS so the mini PC and dock would fully shut down instead of staying
-            warm. And the cabling looks premium in photos but becomes its own project on a real desk, which is why the
-            layout got rebuilt around it.
+            Two further observations. Power behavior is not self-evident: a button that does not present as a main switch
+            effectively functions as one, and a BIOS adjustment was required for the mini PC and dock to power down
+            completely. Cabling, unobtrusive in photographs, becomes a design constraint on a physical desk and motivated
+            a rebuild of the layout.
           </p>
 
-          <h2>Takeaway</h2>
+          <h2>Conclusion</h2>
           <p>
-            This was never about building a monster AI machine. It was about getting real, usable results out of a
-            compact setup, hitting the limits the hard way, and coming out of it understanding the hardware far better
-            than when I started. A bottom-tier GPU on an eGPU dock can still do meaningful local-AI work, as long as you
-            test instead of assume.
+            A high-performance AI workstation was never the objective. An entry-level GPU on an eGPU dock performed useful
+            local inference, and its limits were characterized empirically. The principal gain was a considerably deeper
+            understanding of the hardware, obtained by measurement rather than assumption.
           </p>
         </div>
       </section>
 
       <section class="section container">
         <div class="section__head">
-          <p class="eyebrow">EVIDENCE</p>
-          <h2>Test gallery</h2>
-          <p class="section__intro">Screenshots kept as PNG for legibility; photos are the real desk, not renders.</p>
+          <p>SUPPLEMENTARY MATERIAL</p>
+          <h2>Figures</h2>
+          <p class="section__intro">Screenshots are preserved as PNG for legibility. Photographs show the physical test bench; none are renders.</p>
         </div>
         <div class="testing-gallery">
           <figure class="testing-figure">
             <img src="../assets/testing/1_hero_gtx_on_dock.jpg" alt="MSI GTX 1630 mounted on the AOOSTAR AG03 dock" loading="lazy" />
-            <figcaption>MSI GTX 1630 mounted on the AOOSTAR AG03 dock.</figcaption>
+            <figcaption>Figure 1. MSI GTX 1630 mounted on the AOOSTAR AG03 dock.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/2_generated_image.png" alt="ComfyUI output with live GPU monitoring" loading="lazy" />
-            <figcaption>ComfyUI output alongside live GPU monitoring during the run.</figcaption>
+            <figcaption>Figure 2. ComfyUI output with concurrent GPU telemetry.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/3_console_259s.png" alt="Console showing 50 of 50 steps in 259.94 seconds" loading="lazy" />
-            <figcaption>Console: 50/50 steps, prompt executed in 259.94 seconds.</figcaption>
+            <figcaption>Figure 3. Console record: 50/50 steps, prompt executed in 259.94 s.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/4_workflow.png" alt="ComfyUI SD1.x txt2img graph at 768x768, 50 steps" loading="lazy" />
-            <figcaption>The ComfyUI graph: SD1.x txt2img, 768 x 768, 50 steps.</figcaption>
+            <figcaption>Figure 4. ComfyUI graph: SD 1.x text-to-image, 768 x 768, 50 steps.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/5_nvidia_panel.png" alt="NVIDIA panel under load at 1950 MHz and 70 W" loading="lazy" />
-            <figcaption>NVIDIA panel under load: 1950 MHz, 70 W, 52 C, 100% usage.</figcaption>
+            <figcaption>Figure 5. NVIDIA panel under load: 1950 MHz, 70 W, 52 C, 100% utilization.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/6_gtx1630_card.jpg" alt="MSI GeForce GTX 1630 card on the desk" loading="lazy" />
-            <figcaption>The GTX 1630 itself, a Facebook Marketplace find.</figcaption>
+            <figcaption>Figure 6. The GTX 1630 under test, acquired second-hand.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/7_cable_puzzle.jpg" alt="AOOSTAR AG03 dock with real-world cabling" loading="lazy" />
-            <figcaption>Real-world cabling: the AG03 turns into a cable puzzle.</figcaption>
+            <figcaption>Figure 7. Physical cabling of the AG03 assembly.</figcaption>
           </figure>
           <figure class="testing-figure">
             <img src="../assets/testing/8_final_desk.jpg" alt="Finished desk setup after the rebuild" loading="lazy" />
-            <figcaption>The finished desk after rethinking the whole layout.</figcaption>
+            <figcaption>Figure 8. Final bench configuration after the layout was rebuilt.</figcaption>
           </figure>
         </div>
-        <a class="back-link" href="../index.html#testing">Back to portfolio</a>
+        <a class="back-link" href="../index.html#testing">Return to portfolio</a>
       </section>
     </main>
 
     <footer class="footer">
       <p>vmDev &middot; Full Stack Portfolio</p>
-      <p>Built by Victor Salgado (vmDev).</p>
+      <p>Author: Victor Salgado (vmDev).</p>
     </footer>
   </body>
 </html>

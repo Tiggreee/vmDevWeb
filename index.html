@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Victor Salgado (vmDev), full stack developer in Mexico: React, TypeScript, Node.js, Java and Spring. Twelve years leading bilingual teams before writing software. Remote, English C2." />
+    <meta name="description" content="Victor Salgado (vmDev): full stack software development in React, TypeScript, Node.js, Java and Spring, following twelve years of bilingual operational leadership. Remote; English C2." />
     <meta name="theme-color" content="#100e11" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Victor Salgado | Full Stack Developer" />
-    <meta property="og:description" content="Twelve years running teams taught me what breaks. Now I write the code that holds." />
+    <meta property="og:description" content="Twelve years of operational leadership support one premise: a system is only as reliable as the invariants it enforces." />
     <meta property="og:image" content="https://tiggreee.github.io/vmDevWeb/assets/1sstlogo.png" />
     <title>Victor Salgado | Full Stack Developer</title>
     <link rel="canonical" href="https://www.vmdev.lat/" />
@@ -31,18 +31,18 @@
             <button class="lang" type="button" data-lang-toggle lang="es" aria-label="Ver en español">ES</button>
           </div>
           <h1>Victor Salgado</h1>
-          <p class="side__role" data-es="Desarrollador full stack · Morelia, México">Full stack developer · Morelia, Mexico</p>
-          <p class="side__line" data-es="Doce años dirigiendo equipos me enseñaron qué se rompe. Ahora escribo el código que <em>aguanta</em>.">Twelve years running teams taught me what breaks. Now I write the code that <em>holds</em>.</p>
+          <p class="side__role" data-es="Desarrollador de software full stack · Morelia, México">Full stack software developer · Morelia, Mexico</p>
+          <p class="side__line" data-es="Doce años de dirección operativa sustentan una premisa: un sistema es tan fiable como las <em>invariantes</em> que hace cumplir.">Twelve years of operational leadership support one premise: a system is only as reliable as the <em>invariants</em> it enforces.</p>
           <nav class="index" aria-label="Primary">
-            <a href="#about" data-es="Perfil">About</a>
-            <a href="#projects" data-es="Trabajo">Work</a>
-            <a href="#testing" data-es="Banco">Bench</a>
+            <a href="#about" data-es="Resumen">Abstract</a>
+            <a href="#projects" data-es="Sistemas">Systems</a>
+            <a href="#testing" data-es="Laboratorio">Laboratory</a>
             <a href="#story" data-es="Trayectoria">Path</a>
-            <a href="#contact" data-es="Contacto">Contact</a>
+            <a href="#contact" data-es="Correspondencia">Correspondence</a>
           </nav>
         </div>
         <div class="actions">
-          <a class="button button--solid" href="#contact" data-es="Escríbeme">Write to me</a>
+          <a class="button button--solid" href="#contact" data-es="Contactar">Contact</a>
           <a class="button" href="VictorSalgado_CV_September2026.pdf" download data-es="CV (PDF)">CV (PDF, Spanish)</a>
           <a class="button" href="https://github.com/Tiggreee">GitHub</a>
         </div>
@@ -50,82 +50,77 @@
 
       <main id="content">
         <section class="section" id="about" aria-label="About">
-          <p class="about" data-es="Construyo con <strong>React y TypeScript, Node.js, Java y Spring</strong>. Llevo el trabajo desde la primera pregunta hasta el arreglo en producción, y lo explico en palabras claras, en español o en inglés C2.">
-            I build with <strong>React and TypeScript, Node.js, Java and Spring</strong>. I take the work from the
-            first question to the fix at production time, and I explain it in plain words, in Spanish or C2 English.
-          </p>
+          <p class="about" data-es="Desarrollo full stack en <strong>React, TypeScript, Node.js, Java y Spring</strong> a lo largo del ciclo de entrega completo: levantamiento de requisitos, implementación y mantenimiento correctivo en producción. Comunicación técnica en español e inglés (C2).">Full stack development in <strong>React, TypeScript, Node.js, Java and Spring</strong> across the complete delivery cycle: requirements elicitation, implementation and corrective maintenance in production. Technical communication in Spanish and English (C2).</p>
         </section>
 
         <section class="rule" aria-labelledby="rule-title" data-rule>
-          <h2 id="rule-title" data-es="Intenta sobrevender mi inventario">Try to oversell my inventory</h2>
-          <p class="rule__law" data-es="<code>reserved ≤ on_hand</code>, siempre."><code>reserved ≤ on_hand</code>, always.</p>
+          <h2 id="rule-title" data-es="Ensayo: violación de una invariante de inventario">Experiment: violating a stock invariant</h2>
+          <p class="rule__law" data-es="Invariante bajo prueba: <code>reserved ≤ on_hand</code>.">Invariant under test: <code>reserved ≤ on_hand</code>.</p>
           <dl class="rule__stock">
             <div><dt>on_hand</dt><dd>8</dd></div>
             <div><dt>reserved</dt><dd data-reserved>0</dd></div>
           </dl>
           <form class="rule__form" data-rule-form>
-            <label for="quantity" data-es="Unidades">Units</label>
+            <label for="quantity" data-es="Cantidad">Quantity</label>
             <input id="quantity" name="quantity" type="number" min="1" max="99" value="3" required />
             <button class="button button--solid" type="submit" data-es="Reservar">Reserve</button>
             <button class="button" type="reset" data-es="Reiniciar">Reset</button>
           </form>
-          <p class="rule__reply" role="status" data-rule-reply data-es="Pide más de lo que hay.">Ask for more than there is.</p>
-          <p class="note" data-es="Un boceto de la regla en el navegador. La real es <a href='#stockreserv'>StockReserv</a>, en Java y Kafka.">
-            A browser sketch of the rule. The real one is <a href="#stockreserv">StockReserv</a>, in Java and Kafka.
-          </p>
+          <p class="rule__reply" role="status" data-rule-reply data-es="Solicite una cantidad superior a la existencia disponible.">Request a quantity that exceeds the available stock.</p>
+          <p class="note" data-es="Modelo de la restricción ejecutado en el cliente. La implementación de referencia, <a href='#stockreserv'>StockReserv</a>, la hace cumplir en el servidor, en el dominio Java y con una restricción CHECK en PostgreSQL, y publica los eventos resultantes en Apache Kafka.">Client-side model of the constraint. The reference implementation, <a href="#stockreserv">StockReserv</a>, enforces it server-side, in the Java domain model and through a PostgreSQL CHECK constraint, and publishes the resulting events to Apache Kafka.</p>
         </section>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title" data-es="Trabajo que defiendo línea por línea">Work I can defend line by line</h2>
+        <h2 id="projects-title" data-es="Sistemas seleccionados y sus restricciones de diseño">Selected systems and their design constraints</h2>
 
         <article class="sheet" id="stockreserv">
           <img class="shot" src="assets/work/stockreserv.webp" alt="Stock Reservation Console screen" data-es-alt="Pantalla de la consola de reservas" width="640" height="400" loading="lazy" decoding="async" />
           <header>
             <h3>StockReserv</h3>
-            <p data-es="Reservas de inventario que nunca sobrevenden.">Inventory reservations that never oversell.</p>
+            <p data-es="Reserva de inventario bajo una invariante estricta de no sobreventa.">Inventory reservation under a strict non-overselling invariant.</p>
           </header>
           <figure class="visual visual--flow">
-            <figcaption data-es="Una reserva, de punta a punta">A reservation, end to end</figcaption>
-            <ol><li>POST /reservations</li><li data-es="Revisa la regla">Invariant check</li><li>PostgreSQL + outbox</li><li data-es="Evento en Kafka">Kafka event</li></ol>
+            <figcaption data-es="Trayecto de una reserva">Request path of a reservation</figcaption>
+            <ol><li>POST /api/v1/reservations</li><li data-es="Verificación de la invariante">Invariant verification</li><li>PostgreSQL + outbox</li><li data-es="Evento en Kafka">Kafka event</li></ol>
           </figure>
           <dl>
-            <dt data-es="Lo difícil">Hard part</dt>
-            <dd data-es="Seguir siendo correcto con peticiones concurrentes, reintentos del broker y fallas de base de datos: bloqueo optimista, outbox transaccional, inbox idempotente y cola de mensajes fallidos.">Staying correct under concurrent requests, broker retries and database failures: optimistic locking, transactional outbox, idempotent inbox, dead-letter topic.</dd>
-            <dt data-es="Hecho con">Built with</dt>
+            <dt data-es="Problema de ingeniería">Engineering problem</dt>
+            <dd data-es="Preservar la corrección ante peticiones concurrentes, reentregas del broker y fallos de la base de datos, mediante bloqueo optimista, outbox transaccional, inbox idempotente y un tópico de mensajes fallidos.">Preserving correctness under concurrent requests, broker redelivery and database failure by means of optimistic locking, a transactional outbox, an idempotent inbox and a dead-letter topic.</dd>
+            <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · React 19 · TypeScript</code></dd>
           </dl>
-          <p class="sheet__links"><a href="https://github.com/Tiggreee/StockReserv" data-es="Código de StockReserv">StockReserv code</a></p>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/StockReserv" data-es="Código fuente de StockReserv">StockReserv source</a></p>
         </article>
 
         <article class="sheet">
           <header>
             <h3>EmpleaTech</h3>
-            <p data-es="El asistente con el que busco mi propio empleo.">The job-search assistant I use for my own search.</p>
+            <p data-es="Sistema asistido de postulación laboral, empleado en la búsqueda del propio autor.">Assisted job application system, employed in the author's own search.</p>
           </header>
           <figure class="visual visual--flow">
-            <figcaption data-es="Una vacante, de principio a fin">One opening, start to finish</figcaption>
-            <ol><li data-es="Buscar">Find</li><li data-es="Puntuar con evidencia">Score with evidence</li><li data-es="Marcar fraudes">Flag scams</li><li data-es="CV y carta">CV and letter</li><li data-es="Tú envías">You send</li></ol>
+            <figcaption data-es="Procesamiento de una vacante">Processing of a single opening</figcaption>
+            <ol><li data-es="Descubrimiento">Discovery</li><li data-es="Puntuación con evidencia">Evidence-based scoring</li><li data-es="Detección de fraude">Fraud screening</li><li data-es="CV y carta">CV and letter</li><li data-es="Envío supervisado o automático">Supervised or automatic submission</li></ol>
           </figure>
           <dl>
-            <dt data-es="Lo difícil">Hard part</dt>
-            <dd data-es="Puntuar cada vacante contra un CV citando evidencia, marcar ofertas fraudulentas y llenar formularios desde una extensión de Chrome. Tú revisas y envías.">Scoring each opening against a CV with quoted evidence, flagging scam postings, and filling application forms from a Chrome extension. You review and send.</dd>
-            <dt data-es="Hecho con">Built with</dt>
+            <dt data-es="Problema de ingeniería">Engineering problem</dt>
+            <dd data-es="Puntuar cada vacante contra un currículum con evidencia textual, detectar publicaciones fraudulentas y completar formularios de Greenhouse, Lever y Ashby mediante una extensión de Chrome. Solo se envían formularios completos, con aprobación del usuario o bajo automatización opcional limitada a diez diarios.">Scoring each opening against a curriculum vitae with verbatim evidence, detecting fraudulent postings, and completing Greenhouse, Lever and Ashby forms through a Chrome extension. Only complete forms are submitted, upon user approval or under opt-in automation capped at ten per day.</dd>
+            <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Next.js · React 19 · TypeScript · PostgreSQL · Chrome MV3</code></dd>
           </dl>
           <p class="sheet__links">
-            <a href="https://empleatech.site" data-es="EmpleaTech en vivo">EmpleaTech live</a>
-            <a href="https://github.com/Tiggreee/empleatechsite" data-es="Código de EmpleaTech">EmpleaTech code</a>
+            <a href="https://empleatech.site" data-es="EmpleaTech en línea">EmpleaTech online</a>
+            <a href="https://github.com/Tiggreee/empleatechsite" data-es="Código fuente de EmpleaTech">EmpleaTech source</a>
           </p>
         </article>
 
         <article class="sheet">
           <header>
             <h3>SAMLvmDev</h3>
-            <p data-es="Inicio de sesión único corporativo, del lado del proveedor de servicio.">Corporate single sign-on, service provider side.</p>
+            <p data-es="Inicio de sesión único corporativo (SAML), implementado del lado del proveedor de servicio.">Corporate single sign-on (SAML), implemented on the service provider side.</p>
           </header>
           <form class="visual visual--checks" data-saml>
             <fieldset>
-              <legend data-es="Rompe la aserción: desmarca una validación">Break the assertion: untick a check</legend>
+              <legend data-es="Inyección de fallos: desactive una validación">Fault injection: disable one validation</legend>
               <ul>
               <li><label><input type="checkbox" name="signature" checked /> <span data-es="Firma">Signature</span></label></li>
               <li><label><input type="checkbox" name="issuer" checked /> <span data-es="Emisor">Issuer</span></label></li>
@@ -133,78 +128,78 @@
               <li><label><input type="checkbox" name="window" checked /> <span data-es="Vigencia">Time window</span></label></li>
               </ul>
             </fieldset>
-            <p class="note" data-es="En simple: si una sola validación falla, no entras.">In plain words: if a single check fails, you do not get in.</p>
-            <p class="saml__reply" role="status" data-saml-reply>Session created: all four checks passed.</p>
+            <p class="note" data-es="Modelo ejecutado en el cliente. Criterio de aceptación: la conjunción de las cuatro validaciones. Cualquier fallo individual impide crear la sesión.">Client-side model. Acceptance criterion: the conjunction of all four validations. Any single failure precludes session creation.</p>
+            <p class="saml__reply" role="status" data-saml-reply>Session created: all four validations satisfied.</p>
           </form>
           <dl>
-            <dt data-es="Lo difícil">Hard part</dt>
-            <dd data-es="Confiar en una aserción solo cuando firma, emisor, audiencia y vigencia cuadran, con rotación de certificados y registro de autenticaciones.">Trusting an assertion only after signature, issuer, audience and time window check out, with certificate rotation and an authentication event log.</dd>
-            <dt data-es="Hecho con">Built with</dt>
+            <dt data-es="Problema de ingeniería">Engineering problem</dt>
+            <dd data-es="Confiar en una aserción únicamente tras verificar firma, emisor, audiencia y ventana de vigencia, con protección contra reutilización de aserciones y registro de eventos de autenticación.">Trusting an assertion only once signature, issuer, audience and validity window have been verified, with assertion replay protection and an authentication event log.</dd>
+            <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>TypeScript · Fastify · samlify · Redis · PostgreSQL</code></dd>
           </dl>
-          <p class="sheet__links"><a href="https://github.com/Tiggreee/SAMLvmDev" data-es="Código de SAMLvmDev">SAMLvmDev code</a></p>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/SAMLvmDev" data-es="Código fuente de SAMLvmDev">SAMLvmDev source</a></p>
         </article>
 
         <article class="sheet">
           <header>
             <h3>Java Maintenance Lab</h3>
-            <p data-es="Donde practico soporte en producción.">Where I practice production support.</p>
+            <p data-es="Entorno controlado para la práctica de soporte en producción.">Controlled environment for practising production support.</p>
           </header>
           <figure class="visual visual--log">
-            <figcaption data-es="API de incidentes">Incident API</figcaption>
+            <figcaption data-es="Interfaz de la API de incidentes">Incident API surface</figcaption>
             <ol><li>POST /api/incidents</li><li>GET /api/incidents/{id}</li><li>PATCH /api/incidents/{id}/status</li><li>GET /actuator/health</li></ol>
           </figure>
           <dl>
-            <dt data-es="Lo difícil">Hard part</dt>
-            <dd data-es="Incidentes con reloj de SLA, marcas de atención y resolución, y endpoints de salud y métricas.">Incidents with an SLA clock, acknowledgment and resolution timestamps, and health and metrics endpoints.</dd>
-            <dt data-es="Hecho con">Built with</dt>
+            <dt data-es="Problema de ingeniería">Engineering problem</dt>
+            <dd data-es="Gestión de incidentes regida por un reloj de SLA, con marcas temporales de atención y resolución, y endpoints de salud y métricas.">Incident management governed by an SLA clock, with acknowledgment and resolution timestamps and health and metrics endpoints.</dd>
+            <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Java 8 target · Spring Boot 2.7 · Spring Data JPA · H2 · Actuator</code></dd>
           </dl>
-          <p class="sheet__links"><a href="https://github.com/Tiggreee/java-maintenance-lab" data-es="Código del Maintenance Lab">Maintenance Lab code</a></p>
+          <p class="sheet__links"><a href="https://github.com/Tiggreee/java-maintenance-lab" data-es="Código fuente del Maintenance Lab">Maintenance Lab source</a></p>
         </article>
 
-        <h3 class="also__title" data-es="También entregué">Also shipped</h3>
+        <h3 class="also__title" data-es="Otros trabajos publicados">Additional published work</h3>
         <ul class="also">
-          <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Facturación CFDI 4.0 para un negocio en operación">CFDI 4.0 invoicing for an operating business</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico code" data-es="Código">Code</a></li>
-          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación full stack con autenticación y APIs REST">Full stack app with authentication and REST APIs</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp code" data-es="Código">Code</a></li>
-          <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Un prompt, varios modelos, lado a lado">One prompt, several models, side by side</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA code" data-es="Código">Code</a></li>
-          <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Texto largo a PDF listo para imprimir, en el navegador">Long text to print-ready PDF in the browser</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer code" data-es="Código">Code</a></li>
-          <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Controles en tiempo real con la Web Audio API">Real-time controls with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer code" data-es="Código">Code</a></li>
-          <li><img class="shot" src="assets/work/road.webp" alt="The Road screen" data-es-alt="Pantalla de The Road" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/The_Road/">The Road</a><span data-es="Experimentos de composición y dirección visual">Layout and visual direction experiments</span><a href="https://github.com/Tiggreee/The_Road" aria-label="The Road code" data-es="Código">Code</a></li>
+          <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Facturación electrónica CFDI 4.0 para un negocio en operación">CFDI 4.0 electronic invoicing for an operating business</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación full stack con autenticación e interfaces REST">Full stack application with authentication and REST interfaces</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Comparación paralela de varios modelos ante un mismo prompt">Parallel comparison of several models on one prompt</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Conversión en el cliente de texto extenso a PDF listo para impresión">Client-side conversion of long-form text into print-ready PDF</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Control de señal en tiempo real con la Web Audio API">Real-time signal control with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/road.webp" alt="The Road screen" data-es-alt="Pantalla de The Road" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/The_Road/">The Road</a><span data-es="Estudios de composición y dirección visual">Studies in layout and visual direction</span><a href="https://github.com/Tiggreee/The_Road" aria-label="The Road source" data-es="Código">Source</a></li>
         </ul>
         <div class="lately" data-lately hidden>
-          <h3 class="also__title" data-es="Lo último en GitHub">Lately on GitHub</h3>
+          <h3 class="also__title" data-es="Actividad reciente en repositorios">Recent repository activity</h3>
           <ul></ul>
         </div>
       </section>
 
       <section class="section" id="testing" aria-labelledby="testing-title">
-        <h2 id="testing-title" data-es="En el banco de pruebas">On the bench</h2>
-        <p class="section__intro" data-es="También desarmo hardware, lo pongo a trabajar y anoto lo que falla.">I also take hardware apart, run it, and write down what failed.</p>
+        <h2 id="testing-title" data-es="Experimentación con hardware">Hardware experimentation</h2>
+        <p class="section__intro" data-es="Línea de trabajo complementaria: ensamblaje, medición de rendimiento y análisis documentado de fallos en hardware de bajo costo.">Complementary line of work: assembly, benchmarking and documented failure analysis of low-cost hardware.</p>
         <article class="sheet">
           <img class="shot" src="assets/work/egpu.webp" alt="GTX 1630 mounted on the eGPU dock" data-es-alt="GTX 1630 montada en la base eGPU" width="640" height="400" loading="lazy" decoding="async" />
           <header>
-            <h3 data-es="Una GTX 1630 en una base eGPU, corriendo IA local">A GTX 1630 on an eGPU dock, running local AI</h3>
-            <p data-es="Piezas baratas, números medidos.">Cheap parts, measured numbers.</p>
+            <h3 data-es="Inferencia local de IA con una GTX 1630 sobre base eGPU">Local AI inference on a GTX 1630 over an eGPU dock</h3>
+            <p data-es="Componentes de bajo costo, medición instrumentada.">Low-cost components, instrumented measurement.</p>
           </header>
           <dl>
-            <dt data-es="Resultado">Result</dt>
-            <dd data-es="Imagen de 768 × 768, 50 pasos, unos 259 s. Con VRAM, relojes, consumo y temperaturas.">768 × 768 image, 50 steps, about 259 s. VRAM, clocks, power and temperatures recorded.</dd>
-            <dt data-es="Qué falló">What broke</dt>
-            <dd data-es="Un error de CUDA tras una corrida larga, un encendido confuso y un rompecabezas de cables.">A CUDA crash after a long run, confusing power behavior and a cabling puzzle.</dd>
+            <dt data-es="Resultados">Results</dt>
+            <dd data-es="Imagen de 768 × 768 a 50 pasos en aproximadamente 259 s, con registro de VRAM, frecuencias, consumo y temperatura.">768 × 768 image at 50 steps in approximately 259 s, with VRAM, clock rates, power draw and temperature recorded.</dd>
+            <dt data-es="Fallos observados">Observed failures</dt>
+            <dd data-es="Un fallo de CUDA tras una ejecución prolongada, un comportamiento de encendido poco evidente y restricciones impuestas por el cableado.">A CUDA fault after a prolonged run, non-obvious power behavior and constraints imposed by cabling.</dd>
           </dl>
           <p class="sheet__links">
-            <a href="testing/aoostar-ag03-gtx1630.html" data-es="Reporte completo (en inglés)">Full write-up</a>
-            <a href="https://www.reddit.com/r/gpu/s/vYTOiM1RcV" data-es="Hilo en Reddit">Reddit thread</a>
+            <a href="testing/aoostar-ag03-gtx1630.html" data-es="Informe completo (en inglés)">Full report</a>
+            <a href="https://www.reddit.com/r/gpu/s/vYTOiM1RcV" data-es="Discusión en Reddit">Reddit discussion</a>
           </p>
         </article>
       </section>
 
       <section class="section" id="story" aria-labelledby="story-title">
-        <h2 id="story-title" data-es="Cómo llegué aquí">How I got here</h2>
+        <h2 id="story-title" data-es="Trayectoria profesional">Professional trajectory</h2>
         <ol class="path">
-          <li><time data-es="2012 a 2024">2012 to 2024</time><p data-es="<strong>Dirigí equipos de operación bilingües.</strong> Procesos, seguimiento y explicar lo técnico a quien no lo es."><strong>Led bilingual operations teams.</strong> Process, follow-through, and explaining technical things to people who are not technical.</p></li>
-          <li><time data-es="2024 a hoy">2024 to now</time><p data-es="<strong>Desarrollador full stack independiente.</strong> Trabajo para clientes, del requerimiento al soporte en producción."><strong>Independent full stack developer.</strong> Client work from requirement to production support.</p></li>
+          <li><time data-es="2012 a 2024">2012 to 2024</time><p data-es="<strong>Dirección de equipos de operación bilingües.</strong> Gestión de procesos, seguimiento y comunicación de asuntos técnicos a audiencias no especializadas."><strong>Leadership of bilingual operations teams.</strong> Process management, follow-through and communication of technical matters to non-specialist audiences.</p></li>
+          <li><time data-es="2024 a la fecha">2024 to present</time><p data-es="<strong>Desarrollo full stack independiente.</strong> Proyectos para clientes, desde el requerimiento hasta el soporte en producción."><strong>Independent full stack development.</strong> Client engagements from requirements to production support.</p></li>
           <li><time data-es="2025 a 2026">2025 to 2026</time><p data-es="<strong>Programa full stack de TripleTen.</strong> Más de 40 despliegues de TriApp."><strong>TripleTen full stack program.</strong> More than 40 deployments of TriApp.</p></li>
           <li><time>2026</time><p data-es="<strong>Ruta de análisis de datos de Oracle Academy.</strong> 270 horas de diseño de bases de datos y SQL."><strong>Oracle Academy data analysis path.</strong> 270 hours of database design and SQL.</p></li>
         </ol>
@@ -212,8 +207,8 @@
 
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div>
-          <h2 id="contact-title" data-es="Cuéntame qué se está rompiendo">Tell me what is breaking</h2>
-          <p class="section__intro" data-es="Tiempo completo o por contrato, remoto, en horario de Estados Unidos y Latinoamérica.">Full time or contractor, remote, US and Latin America hours.</p>
+          <h2 id="contact-title" data-es="Correspondencia">Correspondence</h2>
+          <p class="section__intro" data-es="Disponibilidad para contratación de tiempo completo o por proyecto, en modalidad remota y en horarios de Estados Unidos y Latinoamérica.">Open to full-time or contract engagements, remote, across United States and Latin American working hours.</p>
           <ul class="contact-list">
             <li><a href="mailto:tiggreee@vmdev.lat">tiggreee@vmdev.lat</a></li>
             <li><a href="https://www.linkedin.com/in/victor-salgado-fullstack">LinkedIn</a></li>
@@ -224,9 +219,9 @@
           <input class="input--hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <label for="nombre" data-es="Nombre">Name</label>
           <input class="input" id="nombre" name="nombre" autocomplete="name" maxlength="120" required />
-          <label for="email" data-es="Correo">Email</label>
+          <label for="email" data-es="Correo electrónico">Email</label>
           <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="160" required />
-          <label for="idea" data-es="El puesto o proyecto">The role or project</label>
+          <label for="idea" data-es="Descripción del puesto o proyecto">Position or project description</label>
           <textarea class="input" id="idea" name="idea" rows="5" maxlength="1600" required></textarea>
           <button class="button button--solid" type="submit" data-es="Enviar mensaje">Send message</button>
           <p class="note" role="status" data-contact-status></p>
@@ -234,7 +229,7 @@
       </section>
     <footer class="footer">
       <p>Victor Salgado · vmDev</p>
-      <p data-es="HTML, CSS y JavaScript sin frameworks. <a href='https://github.com/Tiggreee/vmDevWeb'>Lee el código</a>.">Plain HTML, CSS and JavaScript. <a href="https://github.com/Tiggreee/vmDevWeb">Read the source</a>.</p>
+      <p data-es="Implementado en HTML, CSS y JavaScript sin frameworks. <a href='https://github.com/Tiggreee/vmDevWeb'>Código fuente</a>.">Implemented in HTML, CSS and JavaScript without frameworks. <a href="https://github.com/Tiggreee/vmDevWeb">Source code</a>.</p>
     </footer>
       </main>
     </div>

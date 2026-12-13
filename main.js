@@ -65,22 +65,22 @@ if (ruleForm && reservedOutput && ruleReply) {
 
     if (quantity > available) {
       show(t(
-        `409 INSUFFICIENT_STOCK: you asked for ${quantity}, there are ${available}. Nothing changed.`,
-        `409 INSUFFICIENT_STOCK: pediste ${quantity}, hay ${available}. No cambió nada.`,
+        `409 INSUFFICIENT_STOCK: requested ${quantity}, available ${available}. State unchanged.`,
+        `409 INSUFFICIENT_STOCK: solicitadas ${quantity}, disponibles ${available}. Estado sin cambios.`,
       ), true);
       return;
     }
 
     reserved += quantity;
     show(t(
-      `201 Created: ${quantity} reserved, ${ON_HAND - reserved} still available.`,
-      `201 Created: ${quantity} reservadas, quedan ${ON_HAND - reserved}.`,
+      `201 Created: reserved ${quantity}, available ${ON_HAND - reserved}. Invariant preserved.`,
+      `201 Created: reservadas ${quantity}, disponibles ${ON_HAND - reserved}. Invariante conservada.`,
     ));
   });
 
   ruleForm.addEventListener('reset', () => {
     reserved = 0;
-    show(t('Ask for more than there is.', 'Pide más de lo que hay.'));
+    show(t('Request a quantity that exceeds the available stock.', 'Solicite una cantidad superior a la existencia disponible.'));
   });
 }
 
@@ -94,12 +94,12 @@ if (samlForm && samlReply) {
     samlReply.classList.toggle('is-rejected', Boolean(failed));
 
     if (!failed) {
-      samlReply.textContent = t('Session created: all four checks passed.', 'Sesión creada: pasaron las cuatro validaciones.');
+      samlReply.textContent = t('Session created: all four validations satisfied.', 'Sesión creada: se cumplen las cuatro validaciones.');
       return;
     }
 
     const check = failed.nextElementSibling.textContent;
-    samlReply.textContent = t(`401 Rejected at ${check}. No session.`, `401 Rechazada en ${check}. No hay sesión.`);
+    samlReply.textContent = t(`401 Rejected: validation failed (${check}). No session issued.`, `401 Rechazada: falló la validación (${check}). No se emite sesión.`);
   };
 
   samlForm.addEventListener('change', render);
@@ -200,15 +200,15 @@ if (contactForm && contactStatus) {
 
     if (delivered) {
       contactForm.reset();
-      contactStatus.textContent = t('Message received. I will answer by email.', 'Mensaje recibido. Respondo por correo.');
+      contactStatus.textContent = t('Message received. A reply will follow by email.', 'Mensaje recibido. La respuesta se enviará por correo.');
       return;
     }
 
     // The text stays in the form so nothing is lost if no mail app opens.
     openMailApp(payload);
     contactStatus.textContent = t(
-      `Opening your mail app. If nothing opens, write to ${EMAIL}.`,
-      `Abriendo tu correo. Si no se abre, escribe a ${EMAIL}.`,
+      `Opening your mail client. Should it fail to open, write to ${EMAIL}.`,
+      `Abriendo su cliente de correo. Si no se abre, escriba a ${EMAIL}.`,
     );
   });
 }

@@ -4,7 +4,7 @@
 
 Personal portfolio for Victor Salgado (vmDev), focused on US job opportunities in full stack engineering.
 
-Live site: https://tiggreee.github.io/vmDevWeb/
+Live site: https://www.vmdev.lat/
 
 ## Professional focus
 - Recruiter-friendly product narrative (clear value, process, and outcomes)
@@ -14,10 +14,10 @@ Live site: https://tiggreee.github.io/vmDevWeb/
 
 ## Stack
 - Frontend: HTML, CSS, vanilla JavaScript
-- Contact API: Node.js, Express, PostgreSQL
+- Contact API: Node.js serverless functions (`api/`), PostgreSQL. `server/` holds the earlier Express version.
 
 ## Current features
-- Recruiter-focused English landing page
+- Single page in English and Spanish, plus a hardware write-up in English
 - Smooth section navigation with active state
 - Responsive layout with accessible skip link and focus states
 - Contact form with spam honeypot and dual delivery path:

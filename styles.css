@@ -9,7 +9,6 @@
   --muted: #b0a69b;
   --accent: #ee9274;
   --lime: #dcff3d;
-  --lime: #dcff3d;
   --sans: "Archivo", system-ui, sans-serif;
   --display: "Big Shoulders", "Arial Narrow", sans-serif;
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -18,13 +17,10 @@
   --s3: 1.5rem;
   --s4: 2.5rem;
   --s5: clamp(3.5rem, 8vw, 6rem);
-  --header: 4rem;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-
-@media (min-width: 40rem) { html { scroll-padding-top: var(--header); } }
 
 body {
   margin: 0;
@@ -69,7 +65,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 
 .actions, .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
 
-/* Depth: a big out-of-focus mark behind everything, plus a light that follows the pointer */
+/* Depth: a big out-of-focus mark behind everything, it drifts with the pointer */
 
 .depth { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
 .depth__mark { position: absolute; width: min(70rem, 130vw); aspect-ratio: 3 / 1; background: url("assets/vm-blur.webp") center / contain no-repeat; right: -6vw; bottom: -6vh; opacity: 0.24; transform: translate(var(--drift-x, 0), var(--drift-y, 0)); transition: transform 0.6s ease-out; }
@@ -84,7 +80,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
   .shell { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); }
   .side { position: sticky; top: 0; height: 100svh; overflow: hidden auto; }
   /* The slab bleeds to the left edge of the window: margin + column + half the gap */
-  body::before { content: ""; position: fixed; z-index: -1; inset: 0 auto 0 0; width: calc(max(var(--s3), (100% - 1180px) / 2) + (min(1180px, 100% - 2 * var(--s3)) - var(--s5)) * 5 / 12 + var(--s5) / 2); background: #ee9274; }
+  .shell::before { content: ""; position: fixed; z-index: -1; inset: 0 auto 0 0; width: calc(max(var(--s3), (100% - 1180px) / 2) + (min(1180px, 100% - 2 * var(--s3)) - var(--s5)) * 5 / 12 + var(--s5) / 2); background: #ee9274; }
 }
 .side { --bg: #ee9274; --ink: #100e11; --accent: #100e11; --muted: #33201a; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); color: var(--ink); }
 .side__top { padding-right: 2.5rem; display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--s3); }
@@ -107,7 +103,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .about strong { color: var(--ink); font-weight: 600; }
 .note { margin: var(--s2) 0 0; font-size: 0.875rem; color: var(--muted); }
 
-/* The stock rule, as one big rounded bar */
+/* The stock rule, in one framed box */
 .rule { margin-bottom: var(--s5); padding: var(--s3); border: 3px solid var(--accent); background: var(--bg); }
 .rule h2 { font-size: 2.25rem; margin-bottom: var(--s1); }
 .rule__law { color: var(--muted); }
@@ -181,14 +177,6 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .input--hp { position: absolute; left: -9999px; }
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
-
-/* A little lime from the previous site: the stock rule, the labels and the focus on the dark side */
-.rule { border-color: var(--lime); }
-.rule .button--solid { border-color: var(--lime); background: var(--lime); }
-.rule .button--solid:hover { border-color: var(--ink); background: var(--ink); }
-.sheet dt, .path time { color: var(--lime); }
-.sheet:hover, .sheet:focus-within, .also li:hover, .also li:focus-within { border-color: var(--lime); }
-main :focus-visible { outline-color: var(--lime); }
 
 /* A little lime from the previous site: the stock rule, the labels and the focus on the dark side */
 .rule { border-color: var(--lime); }
