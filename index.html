@@ -61,6 +61,7 @@
           <h1>Victor Salgado</h1>
           <p class="side__role" data-es="Desarrollador de software full stack · Morelia, México">Full stack software developer · Morelia, Mexico</p>
           <p class="side__line" data-es="Doce años de dirección operativa sustentan una premisa: un sistema es tan fiable como las <em>invariantes</em> que hace cumplir.">Twelve years of operational leadership support one premise: a system is only as reliable as the <em>invariants</em> it enforces.</p>
+          <p class="side__open" data-es="Disponible: tiempo completo o por proyecto · remoto · horarios de EE. UU. y Latinoamérica">Available: full-time or contract · remote · US and Latin American hours</p>
           <nav class="index" aria-label="Primary">
             <a href="#about" data-es="Resumen">Abstract</a>
             <a href="#projects" data-es="Sistemas">Systems</a>
@@ -116,11 +117,17 @@
             <dd data-es="Preservar la corrección ante peticiones concurrentes, reentregas del broker y fallos de la base de datos, mediante bloqueo optimista, outbox transaccional, inbox idempotente y un tópico de mensajes fallidos.">Preserving correctness under concurrent requests, broker redelivery and database failure by means of optimistic locking, a transactional outbox, an idempotent inbox and a dead-letter topic.</dd>
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · React 19 · TypeScript</code></dd>
+            <dt data-es="Evidencia">Evidence</dt>
+            <dd data-es="47 pruebas automatizadas se ejecutan en CI en cada cambio, con pruebas de integración contra contenedores reales de PostgreSQL y Kafka. Ante 200 peticiones simultáneas por 10 unidades, exactamente 10 reservas se aceptan y 190 se rechazan.">47 automated tests run in CI on every change, with integration tests against real PostgreSQL and Kafka containers. Under 200 simultaneous requests for 10 units, exactly 10 reservations succeed and 190 are rejected.</dd>
           </dl>
-          <p class="sheet__links"><a href="https://github.com/Tiggreee/StockReserv" data-es="Código fuente de StockReserv">StockReserv source</a></p>
+          <p class="sheet__links">
+            <a href="https://tiggreee.github.io/StockReserv/" data-es="Demo de la consola (API simulada en el navegador)">Console demo (API simulated in the browser)</a>
+            <a href="https://github.com/Tiggreee/StockReserv" data-es="Código fuente de StockReserv">StockReserv source</a>
+          </p>
         </article>
 
         <article class="sheet">
+          <img class="shot" src="assets/work/empleatech.webp" alt="Chrome extension filling an application form with sample data" data-es-alt="Extensión de Chrome llenando un formulario de postulación con datos de ejemplo" width="640" height="400" loading="lazy" decoding="async" />
           <header>
             <h3>EmpleaTech</h3>
             <p data-es="Sistema asistido de postulación laboral, empleado en la búsqueda del propio autor.">Assisted job application system, employed in the author's own search.</p>
@@ -134,6 +141,8 @@
             <dd data-es="Puntuar cada vacante contra un currículum con evidencia textual, detectar publicaciones fraudulentas y completar formularios de Greenhouse, Lever y Ashby mediante una extensión de Chrome. Solo se envían formularios completos, con aprobación del usuario o bajo automatización opcional limitada a diez diarios.">Scoring each opening against a curriculum vitae with verbatim evidence, detecting fraudulent postings, and completing Greenhouse, Lever and Ashby forms through a Chrome extension. Only complete forms are submitted, upon user approval or under opt-in automation capped at ten per day.</dd>
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Next.js · React 19 · TypeScript · PostgreSQL · Chrome MV3</code></dd>
+            <dt data-es="Evidencia">Evidence</dt>
+            <dd data-es="387 pruebas unitarias más pruebas de extremo a extremo en navegador; las verificaciones obligatorias impiden unir cambios que las incumplan.">387 unit tests plus end-to-end browser tests; required checks block any merge that fails them.</dd>
           </dl>
           <p class="sheet__links">
             <a href="https://empleatech.site" data-es="EmpleaTech en línea">EmpleaTech online</a>
@@ -165,7 +174,25 @@
             <dd data-es="Confiar en una aserción únicamente tras verificar firma, emisor, audiencia y ventana de vigencia, con protección contra reutilización de aserciones y registro de eventos de autenticación.">Trusting an assertion only once signature, issuer, audience and validity window have been verified, with assertion replay protection and an authentication event log.</dd>
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>TypeScript · Fastify · samlify · Redis · PostgreSQL</code></dd>
+            <dt data-es="Evidencia">Evidence</dt>
+            <dd data-es="66 pruebas automatizadas en CI, incluidos un flujo de inicio de sesión de extremo a extremo y el aislamiento entre inquilinos.">66 automated tests run in CI, including an end-to-end single sign-on flow and tenant isolation.</dd>
           </dl>
+          <details class="session">
+            <summary data-es="Sesión registrada del servicio en ejecución">Recorded session of the running service</summary>
+            <pre tabindex="0"><code>$ GET /health
+200 {"status":"ok","timestamp":"2026-12-14T08:10:02.632Z"}
+
+$ GET /auth/saml/metadata
+200 &lt;EntityDescriptor entityID="https://localhost:3000"&gt;
+      &lt;SPSSODescriptor WantAssertionsSigned="true" …&gt;
+
+$ GET /dashboard
+200 {"authenticated":false,"email":null,"idp":null,"status":"ok"}
+
+$ POST /auth/saml/acs   # forged response, unknown provider
+400 {"error":"Missing IdP information",
+     "message":"Cannot determine which IdP to use for validation"}</code></pre>
+          </details>
           <p class="sheet__links"><a href="https://github.com/Tiggreee/SAMLvmDev" data-es="Código fuente de SAMLvmDev">SAMLvmDev source</a></p>
         </article>
 
@@ -183,14 +210,33 @@
             <dd data-es="Gestión de incidentes regida por un reloj de SLA, con marcas temporales de atención y resolución, y endpoints de salud y métricas.">Incident management governed by an SLA clock, with acknowledgment and resolution timestamps and health and metrics endpoints.</dd>
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Java 8 target · Spring Boot 2.7 · Spring Data JPA · H2 · Actuator</code></dd>
+            <dt data-es="Evidencia">Evidence</dt>
+            <dd data-es="La CI compila el servicio, ejecuta su prueba de integración y registra una sesión de la API contra la aplicación en ejecución.">CI builds the service, runs its integration test and records an API session against the running application.</dd>
           </dl>
+          <details class="session">
+            <summary data-es="Sesión registrada del servicio en ejecución">Recorded session of the running service</summary>
+            <pre tabindex="0"><code>$ POST /api/incidents {"title":"Payment API timeout","severity":"HIGH","slaMinutes":30, …}
+201 {"id":1,"status":"OPEN","openedAt":"2026-12-14T08:15:10Z", …}
+
+$ PATCH /api/incidents/1/status {"status":"ACKNOWLEDGED"}
+200 {"id":1,"status":"ACKNOWLEDGED","acknowledgedAt":"2026-12-14T08:15:10Z", …}
+
+$ PATCH /api/incidents/1/status {"status":"RESOLVED"}
+200 {"id":1,"status":"RESOLVED","resolvedAt":"2026-12-14T08:15:10Z", …}
+
+$ POST /api/incidents {"title":"Invalid SLA","slaMinutes":1, …}
+400 {"status":400,"error":"Bad Request","path":"/maintlab/api/incidents"}
+
+$ GET /actuator/health
+200 {"status":"UP","groups":["liveness","readiness"]}</code></pre>
+          </details>
           <p class="sheet__links"><a href="https://github.com/Tiggreee/java-maintenance-lab" data-es="Código fuente del Maintenance Lab">Maintenance Lab source</a></p>
         </article>
 
         <h3 class="also__title" data-es="Otros trabajos publicados">Additional published work</h3>
         <ul class="also">
           <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Facturación electrónica CFDI 4.0 para un negocio en operación">CFDI 4.0 electronic invoicing for an operating business</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación full stack con autenticación e interfaces REST">Full stack application with authentication and REST interfaces</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación infantil instalable con funcionamiento sin conexión: música, juegos, pintura, piano y afinador de ukulele">Installable children's app with offline support: music, games, painting, piano and a ukulele tuner</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp source" data-es="Código">Source</a></li>
           <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Comparación paralela de varios modelos ante un mismo prompt">Parallel comparison of several models on one prompt</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA source" data-es="Código">Source</a></li>
           <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Conversión en el cliente de texto extenso a PDF listo para impresión">Client-side conversion of long-form text into print-ready PDF</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer source" data-es="Código">Source</a></li>
           <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Control de señal en tiempo real con la Web Audio API">Real-time signal control with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer source" data-es="Código">Source</a></li>
