@@ -91,6 +91,7 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .side h1 { font-size: clamp(4rem, 8.5vw, 6.5rem); line-height: 0.85; }
 .side__role { margin: var(--s2) 0; padding-block: var(--s1); border-block: 2px solid var(--ink); font-weight: 700; font-size: 0.9375rem; }
 .side__line { max-width: 26ch; font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 500; line-height: 1.35; }
+.side__open { max-width: 34ch; margin: var(--s1) 0 0; font-size: 0.875rem; font-weight: 700; }
 .side__line em { font-style: normal; font-weight: 700; text-decoration: underline 3px; text-underline-offset: 0.2em; }
 
 .index { display: none; }
@@ -146,6 +147,11 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .saml__reply.is-rejected { color: var(--accent); }
 .visual--log ol { display: grid; }
 .visual--log li { border: 0; padding: 0; overflow-wrap: anywhere; }
+
+.session { margin: 0 0 var(--s2); font-size: 0.875rem; }
+.session summary { min-height: 2.25rem; cursor: pointer; font-weight: 700; }
+.session pre { margin: var(--s1) 0 0; padding: var(--s2); overflow-x: auto; border: 1px solid var(--line); background: var(--surface); font-size: 0.75rem; line-height: 1.5; }
+.sheet { min-width: 0; }
 
 .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); }
 .sheet > .shot { margin-bottom: var(--s3); }
