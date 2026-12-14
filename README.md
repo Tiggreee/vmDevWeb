@@ -8,19 +8,18 @@ Live site: https://www.vmdev.lat/
 
 ## Stack
 - Frontend: HTML, CSS and vanilla JavaScript, no build step
-- Contact: one serverless function (`api/contact.js`), PostgreSQL, email notice
+- Hosting: GitHub Pages, no server side
 
 ## Features
 - English and Spanish on one page, plus a hardware write-up in English
 - Client-side models of a stock invariant and of SAML assertion checks
-- Contact form with spam honeypot; if the API does not answer, it opens the visitor's mail app
+- Contact form that drafts the message in the visitor's mail app
 - Search metadata: canonical URLs, sitemap, structured data and social card
 
 ## Project structure
 - `index.html`, `styles.css`, `main.js`: the page
 - `testing/`: hardware write-up
-- `api/`: contact function and health check ([details](api/README.md))
-- `test/`: validation tests for the contact function
+- `404.html`: not-found page
 - `assets/`: fonts and images
 
 ## Local development
@@ -28,8 +27,7 @@ Live site: https://www.vmdev.lat/
 python -m http.server 5173
 npm install
 npm run check
-npm test
 ```
 
 ## Quality
-CI (`.github/workflows/ci.yml`) runs the syntax checks on every push and pull request to `main`, and the API tests on push.
+CI (`.github/workflows/ci.yml`) runs the syntax check on every push and pull request to `main`.

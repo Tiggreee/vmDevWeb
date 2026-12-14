@@ -2,17 +2,11 @@
   "name": "vmdev-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio de vmDev: sitio estatico y funcion serverless para el formulario de contacto.",
+  "description": "Portfolio de vmDev: sitio estatico.",
   "scripts": {
-    "check": "node --check main.js && node --check api/contact.js && node --check api/health.js",
-    "lint": "npm run check",
-    "test": "node --test",
-    "build": "node -e \"console.log('build: static frontend, no compile step')\""
+    "check": "node --check main.js"
   },
   "engines": {
     "node": ">=20"
-  },
-  "dependencies": {
-    "pg": "^8.13.1"
   }
 }

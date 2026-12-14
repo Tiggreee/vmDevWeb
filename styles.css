@@ -174,7 +174,6 @@ code { font-family: var(--mono); font-size: 0.875em; }
 .contact-form { display: grid; gap: var(--s1); }
 .contact-form label { font-size: 0.875rem; color: var(--muted); }
 .input { width: 100%; padding: 0.75rem 0; border: 0; border-bottom: 2px solid var(--muted); background: transparent; color: var(--ink); font: inherit; }
-.input--hp { position: absolute; left: -9999px; }
 
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
 
