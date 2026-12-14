@@ -175,16 +175,41 @@ const openMailApp = ({ nombre, email, idea }) => {
   window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 };
 
-if (contactForm && contactStatus) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+const sendMessage = async ({ nombre, email, idea, _honey }) => {
+  const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ name: nombre, email, message: idea, _honey, _subject: `New portfolio contact: ${nombre}` }),
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+  });
+  const result = await response.json();
+  // The service answers 200 even when it did not deliver, so the flag is what counts.
+  if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+};
 
-    // The text stays in the form so nothing is lost if no mail app opens.
-    openMailApp(Object.fromEntries(new FormData(contactForm)));
-    contactStatus.textContent = t(
-      `Opening your mail client. Should it fail to open, write to ${EMAIL}.`,
-      `Abriendo su cliente de correo. Si no se abre, escriba a ${EMAIL}.`,
-    );
+if (contactForm && contactStatus) {
+  const button = contactForm.querySelector('[type="submit"]');
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm));
+    button.disabled = true;
+    contactStatus.textContent = t('Sending…', 'Enviando…');
+
+    try {
+      await sendMessage(data);
+      contactForm.reset();
+      contactStatus.textContent = t('Message sent. Thank you.', 'Mensaje enviado. Gracias.');
+    } catch {
+      // Nothing is lost: the text stays in the form and goes to the visitor's mail app instead.
+      openMailApp(data);
+      contactStatus.textContent = t(
+        `The message could not be sent from the page. Opening your mail client; you can also write to ${EMAIL}.`,
+        `No se pudo enviar desde la página. Abriendo su cliente de correo; también puede escribir a ${EMAIL}.`,
+      );
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 
