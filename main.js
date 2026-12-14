@@ -163,25 +163,11 @@ if (lately) {
   document.addEventListener('languagechanged', render);
 }
 
-// Contact: try the API, fall back to the visitor's mail app.
+// Contact: the site is static, so the form drafts the message in the visitor's mail app.
 const EMAIL = 'tiggreee@vmdev.lat';
 
 const contactForm = document.querySelector('[data-contact]');
 const contactStatus = document.querySelector('[data-contact-status]');
-
-const sendToApi = async (url, payload) => {
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(API_TIMEOUT_MS),
-    });
-    return response.ok;
-  } catch {
-    return false;
-  }
-};
 
 const openMailApp = ({ nombre, email, idea }) => {
   const subject = encodeURIComponent(`New portfolio contact: ${nombre}`);
@@ -190,29 +176,11 @@ const openMailApp = ({ nombre, email, idea }) => {
 };
 
 if (contactForm && contactStatus) {
-  contactForm.addEventListener('submit', async (event) => {
+  contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const { website, ...payload } = Object.fromEntries(new FormData(contactForm));
-    if (website) {
-      return;
-    }
-
-    const button = contactForm.querySelector('button[type="submit"]');
-    button.disabled = true;
-    contactStatus.textContent = t('Sending…', 'Enviando…');
-
-    const delivered = await sendToApi(contactForm.dataset.apiUrl, payload);
-    button.disabled = false;
-
-    if (delivered) {
-      contactForm.reset();
-      contactStatus.textContent = t('Message received. A reply will follow by email.', 'Mensaje recibido. La respuesta se enviará por correo.');
-      return;
-    }
-
     // The text stays in the form so nothing is lost if no mail app opens.
-    openMailApp(payload);
+    openMailApp(Object.fromEntries(new FormData(contactForm)));
     contactStatus.textContent = t(
       `Opening your mail client. Should it fail to open, write to ${EMAIL}.`,
       `Abriendo su cliente de correo. Si no se abre, escriba a ${EMAIL}.`,
