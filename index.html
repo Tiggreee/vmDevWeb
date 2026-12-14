@@ -189,7 +189,7 @@ $ GET /auth/saml/metadata
 $ GET /dashboard
 200 {"authenticated":false,"email":null,"idp":null,"status":"ok"}
 
-$ POST /auth/saml/acs   # forged response, unknown provider
+$ POST /auth/saml/acs   # forged response: rejected, as expected
 400 {"error":"Missing IdP information",
      "message":"Cannot determine which IdP to use for validation"}</code></pre>
           </details>
@@ -224,7 +224,7 @@ $ PATCH /api/incidents/1/status {"status":"ACKNOWLEDGED"}
 $ PATCH /api/incidents/1/status {"status":"RESOLVED"}
 200 {"id":1,"status":"RESOLVED","resolvedAt":"2026-12-14T08:15:10Z", …}
 
-$ POST /api/incidents {"title":"Invalid SLA","slaMinutes":1, …}
+$ POST /api/incidents {"title":"Invalid SLA","slaMinutes":1, …}   # rejected, as expected
 400 {"status":400,"error":"Bad Request","path":"/maintlab/api/incidents"}
 
 $ GET /actuator/health
@@ -298,7 +298,9 @@ $ GET /actuator/health
           <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="160" required />
           <label for="idea" data-es="Descripción del puesto o proyecto">Position or project description</label>
           <textarea class="input" id="idea" name="idea" rows="5" maxlength="1600" required></textarea>
-          <button class="button button--solid" type="submit" data-es="Redactar correo">Compose email</button>
+          <button class="button button--solid" type="submit" data-es="Enviar mensaje">Send message</button>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+          <p class="note" data-es="El mensaje se entrega por correo mediante FormSubmit.">The message is delivered by email through FormSubmit.</p>
           <p class="note" role="status" data-contact-status></p>
         </form>
       </section>
