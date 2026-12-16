@@ -19,3 +19,11 @@ Datos usados: responsable Victor Salgado (persona física), domicilio a nivel ci
 4. terms.html: Confirmar la redacción del aviso de derechos, el reparto entre la licencia MIT y el contenido reservado, y los derechos sobre imágenes cuya procedencia aún no está documentada.
 5. terms.html: Confirmar la ley aplicable, la elección de tribunales, la renuncia a otros fueros y cualquier cláusula de protección al consumidor exigida.
 6. terms.html: Definir el alcance exacto y el tope de la limitación de responsabilidad y verificar su exigibilidad, incluidas las normas de protección al consumidor (PROFECO) y visitantes de otros países.
+
+## Ya verificado contra el texto oficial (no requiere abogado)
+Fuente: LFPDPPP publicada en el DOF el 20-03-2025 (https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo125102.html).
+- Autoridad: Secretaría Anticorrupción y Buen Gobierno (sustituye al INAI). Ya nombrada en el aviso.
+- Plazos ARCO (art. 31): 20 días para comunicar y 15 para hacer efectiva, ampliables una vez; el artículo no dice "hábiles". Texto corregido.
+- Contenido mínimo del aviso (art. 15): identidad y domicilio, datos, finalidades, medios para limitar uso, mecanismos ARCO, procedimiento de cambios.
+- Transferencias (art. 35): el aviso debe incluir cláusula de aceptación o no; agregada.
+- CCPA/CPRA: aplica por ingresos > $26.6 M USD, 100,000+ residentes de California o 50% de ingresos por vender datos; el sitio no cumple ninguno (fuentes: IAPP, Jackson Lewis).
