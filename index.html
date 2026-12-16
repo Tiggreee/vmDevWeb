@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://formsubmit.co; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Victor Salgado (vmDev), full stack developer in Mexico: Java, Spring, React, TypeScript and Node.js. Remote work, English C2." />
+    <meta name="description" content="Victor Salgado (vmDev), full stack developer in Mexico: Java, Spring, React, TypeScript and Node.js. Remote work in English and Spanish." />
     <meta name="theme-color" content="#100e11" />
     <title>Victor Salgado (vmDev) | Full Stack Developer: Java, React</title>
     <link rel="canonical" href="https://www.vmdev.lat/" />
@@ -62,7 +64,7 @@
           <p class="side__role" data-es="Desarrollador de software full stack · Morelia, México">Full stack software developer · Morelia, Mexico</p>
           <p class="side__line" data-es="Doce años de dirección operativa sustentan una premisa: un sistema es tan fiable como las <em>invariantes</em> que hace cumplir.">Twelve years of operational leadership support one premise: a system is only as reliable as the <em>invariants</em> it enforces.</p>
           <p class="side__open" data-es="Disponible: tiempo completo o por proyecto · remoto · horarios de EE. UU. y Latinoamérica">Available: full-time or contract · remote · US and Latin American hours</p>
-          <nav class="index" aria-label="Primary">
+          <nav class="index" aria-label="Primary" data-es-label="Principal">
             <a href="#about" data-es="Resumen">Abstract</a>
             <a href="#projects" data-es="Sistemas">Systems</a>
             <a href="#testing" data-es="Laboratorio">Laboratory</a>
@@ -78,8 +80,8 @@
       </header>
 
       <main id="content">
-        <section class="section" id="about" aria-label="About">
-          <p class="about" data-es="Desarrollo full stack en <strong>React, TypeScript, Node.js, Java y Spring</strong> a lo largo del ciclo de entrega completo: levantamiento de requisitos, implementación y mantenimiento correctivo en producción. Comunicación técnica en español e inglés (C2).">Full stack development in <strong>React, TypeScript, Node.js, Java and Spring</strong> across the complete delivery cycle: requirements elicitation, implementation and corrective maintenance in production. Technical communication in Spanish and English (C2).</p>
+        <section class="section" id="about" aria-label="About" data-es-label="Acerca de">
+          <p class="about" data-es="Desarrollo full stack en <strong>React, TypeScript, Node.js, Java y Spring</strong> a lo largo del ciclo de entrega completo: levantamiento de requisitos, implementación y mantenimiento correctivo en producción. Comunicación técnica en español e inglés (inglés C2, autoevaluado).">Full stack development in <strong>React, TypeScript, Node.js, Java and Spring</strong> across the complete delivery cycle: requirements elicitation, implementation and corrective maintenance in production. Technical communication in Spanish and English (English C2, self-assessed).</p>
         </section>
 
         <section class="rule" aria-labelledby="rule-title" data-rule>
@@ -118,7 +120,7 @@
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Java 21 · Spring Boot 3 · Spring Kafka · PostgreSQL · React 19 · TypeScript</code></dd>
             <dt data-es="Evidencia">Evidence</dt>
-            <dd data-es="47 pruebas automatizadas se ejecutan en CI en cada cambio, con pruebas de integración contra contenedores reales de PostgreSQL y Kafka. Ante 200 peticiones simultáneas por 10 unidades, exactamente 10 reservas se aceptan y 190 se rechazan.">47 automated tests run in CI on every change, with integration tests against real PostgreSQL and Kafka containers. Under 200 simultaneous requests for 10 units, exactly 10 reservations succeed and 190 are rejected.</dd>
+            <dd data-es="Más de 40 pruebas automatizadas se ejecutan en CI en cada cambio, con pruebas de integración contra contenedores reales de PostgreSQL y Kafka. Ante 200 peticiones simultáneas por 10 unidades, exactamente 10 reservas se aceptan y 190 se rechazan.">More than 40 automated tests run in CI on every change, with integration tests against real PostgreSQL and Kafka containers. Under 200 simultaneous requests for 10 units, exactly 10 reservations succeed and 190 are rejected.</dd>
           </dl>
           <p class="sheet__links">
             <a href="https://tiggreee.github.io/StockReserv/" data-es="Demo de la consola (API simulada en el navegador)">Console demo (API simulated in the browser)</a>
@@ -142,7 +144,7 @@
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>Next.js · React 19 · TypeScript · PostgreSQL · Chrome MV3</code></dd>
             <dt data-es="Evidencia">Evidence</dt>
-            <dd data-es="387 pruebas unitarias más pruebas de extremo a extremo en navegador; las verificaciones obligatorias impiden unir cambios que las incumplan.">387 unit tests plus end-to-end browser tests; required checks block any merge that fails them.</dd>
+            <dd data-es="Más de 390 pruebas unitarias más pruebas de extremo a extremo en navegador; las verificaciones obligatorias deben aprobarse antes de unir cambios a la rama principal.">More than 390 unit tests plus end-to-end browser tests; required checks must pass before changes are merged into the main branch.</dd>
           </dl>
           <p class="sheet__links">
             <a href="https://empleatech.site" data-es="EmpleaTech en línea">EmpleaTech online</a>
@@ -175,11 +177,11 @@
             <dt data-es="Tecnologías">Technologies</dt>
             <dd><code>TypeScript · Fastify · samlify · Redis · PostgreSQL</code></dd>
             <dt data-es="Evidencia">Evidence</dt>
-            <dd data-es="66 pruebas automatizadas en CI, incluidos un flujo de inicio de sesión de extremo a extremo y el aislamiento entre inquilinos.">66 automated tests run in CI, including an end-to-end single sign-on flow and tenant isolation.</dd>
+            <dd data-es="Más de 60 pruebas automatizadas en CI, incluidos un flujo de inicio de sesión de extremo a extremo y el aislamiento entre inquilinos.">More than 60 automated tests run in CI, including an end-to-end single sign-on flow and tenant isolation.</dd>
           </dl>
           <details class="session">
             <summary data-es="Sesión registrada del servicio en ejecución">Recorded session of the running service</summary>
-            <pre tabindex="0"><code>$ GET /health
+            <pre tabindex="0" role="region" aria-label="Recorded API session output" data-es-label="Salida de la sesión registrada de la API"><code>$ GET /health
 200 {"status":"ok","timestamp":"2026-12-14T08:10:02.632Z"}
 
 $ GET /auth/saml/metadata
@@ -215,7 +217,7 @@ $ POST /auth/saml/acs   # forged response: rejected, as expected
           </dl>
           <details class="session">
             <summary data-es="Sesión registrada del servicio en ejecución">Recorded session of the running service</summary>
-            <pre tabindex="0"><code>$ POST /api/incidents {"title":"Payment API timeout","severity":"HIGH","slaMinutes":30, …}
+            <pre tabindex="0" role="region" aria-label="Recorded API session output" data-es-label="Salida de la sesión registrada de la API"><code>$ POST /api/incidents {"title":"Payment API timeout","severity":"HIGH","slaMinutes":30, …}
 201 {"id":1,"status":"OPEN","openedAt":"2026-12-14T08:15:10Z", …}
 
 $ PATCH /api/incidents/1/status {"status":"ACKNOWLEDGED"}
@@ -235,12 +237,12 @@ $ GET /actuator/health
 
         <h3 class="also__title" data-es="Otros trabajos publicados">Additional published work</h3>
         <ul class="also">
-          <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Facturación electrónica CFDI 4.0 para un negocio en operación">CFDI 4.0 electronic invoicing for an operating business</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación infantil instalable con funcionamiento sin conexión: música, juegos, pintura, piano y afinador de ukulele">Installable children's app with offline support: music, games, painting, piano and a ukulele tuner</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Comparación paralela de varios modelos ante un mismo prompt">Parallel comparison of several models on one prompt</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Conversión en el cliente de texto extenso a PDF listo para impresión">Client-side conversion of long-form text into print-ready PDF</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Control de señal en tiempo real con la Web Audio API">Real-time signal control with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer source" data-es="Código">Source</a></li>
-          <li><img class="shot" src="assets/work/road.webp" alt="The Road screen" data-es-alt="Pantalla de The Road" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/The_Road/">The Road</a><span data-es="Estudios de composición y dirección visual">Studies in layout and visual direction</span><a href="https://github.com/Tiggreee/The_Road" aria-label="The Road source" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/factur.webp" alt="FacturAutentico screen" data-es-alt="Pantalla de FacturAutentico" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/FacturAutentico/">FacturAutentico</a><span data-es="Prototipo de facturación CFDI 4.0 (el timbrado del SAT no está integrado)">CFDI 4.0 invoicing prototype (SAT stamping not integrated)</span><a href="https://github.com/Tiggreee/FacturAutentico" aria-label="FacturAutentico source" data-es-label="Código de FacturAutentico" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/triapp.webp" alt="TriApp screen" data-es-alt="Pantalla de TriApp" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tri-app-frontend.vercel.app">TriApp</a><span data-es="Aplicación infantil instalable con funcionamiento sin conexión: música, juegos, pintura, piano y afinador de ukulele">Installable children's app with offline support: music, games, painting, piano and a ukulele tuner</span><a href="https://github.com/Tiggreee/TriApp-Frontend" aria-label="TriApp source" data-es-label="Código de TriApp" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/triia.webp" alt="TriIA screen" data-es-alt="Pantalla de TriIA" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/TripleIApp/">TriIA</a><span data-es="Comparación paralela de varios modelos ante un mismo prompt">Parallel comparison of several models on one prompt</span><a href="https://github.com/Tiggreee/TripleIApp" aria-label="TriIA source" data-es-label="Código de TriIA" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/draft.webp" alt="Draft Printer screen" data-es-alt="Pantalla de Draft Printer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/AIOutputtoPDFweb/">Draft Printer</a><span data-es="Conversión en el cliente de texto extenso a PDF listo para impresión">Client-side conversion of long-form text into print-ready PDF</span><a href="https://github.com/Tiggreee/AIOutputtoPDFweb" aria-label="Draft Printer source" data-es-label="Código de Draft Printer" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/webq.webp" alt="Webqualizer screen" data-es-alt="Pantalla de Webqualizer" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/Webqualizer/">Webqualizer</a><span data-es="Control de señal en tiempo real con la Web Audio API">Real-time signal control with the Web Audio API</span><a href="https://github.com/Tiggreee/Webqualizer" aria-label="Webqualizer source" data-es-label="Código de Webqualizer" data-es="Código">Source</a></li>
+          <li><img class="shot" src="assets/work/road.webp" alt="The Road screen" data-es-alt="Pantalla de The Road" width="480" height="300" loading="lazy" decoding="async" /><a href="https://tiggreee.github.io/The_Road/">The Road</a><span data-es="Estudios de composición y dirección visual">Studies in layout and visual direction</span><a href="https://github.com/Tiggreee/The_Road" aria-label="The Road source" data-es-label="Código de The Road" data-es="Código">Source</a></li>
         </ul>
         <div class="lately" data-lately hidden>
           <h3 class="also__title" data-es="Actividad reciente en repositorios">Recent repository activity</h3>
@@ -300,12 +302,13 @@ $ GET /actuator/health
           <textarea class="input" id="idea" name="idea" rows="5" maxlength="1600" required></textarea>
           <button class="button button--solid" type="submit" data-es="Enviar mensaje">Send message</button>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
-          <p class="note" data-es="El mensaje se entrega por correo mediante FormSubmit.">The message is delivered by email through FormSubmit.</p>
+          <p class="note" data-es="El mensaje se entrega por correo mediante FormSubmit (tercero). Consulte el <a href='privacy.html'>aviso de privacidad</a> (borrador).">The message is delivered by email through FormSubmit, a third party. See the <a href="privacy.html">privacy notice</a> (draft).</p>
           <p class="note" role="status" data-contact-status></p>
         </form>
       </section>
     <footer class="footer">
       <p>Victor Salgado · vmDev</p>
+      <p><a href="privacy.html" data-es="Privacidad (borrador)">Privacy (draft)</a> · <a href="terms.html" data-es="Términos de uso (borrador)">Terms of use (draft)</a></p>
       <p data-es="Implementado en HTML, CSS y JavaScript sin frameworks. <a href='https://github.com/Tiggreee/vmDevWeb'>Código fuente</a>.">Implemented in HTML, CSS and JavaScript without frameworks. <a href="https://github.com/Tiggreee/vmDevWeb">Source code</a>.</p>
     </footer>
       </main>

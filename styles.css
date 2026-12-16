@@ -209,3 +209,8 @@ main :focus-visible { outline-color: var(--lime); }
 .testing-figure img { display: block; width: 100%; }
 .testing-figure figcaption { padding: var(--s1) 0.75rem; color: var(--muted); font-size: 0.875rem; }
 .back-link { display: inline-block; margin-top: var(--s4); }
+
+/* Legal pages: long-form text, smaller section headings. */
+.legal h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-block: 2rem 0.75rem; }
+.legal p { max-width: 70ch; }
+.legal .note { margin-bottom: 1.5rem; }

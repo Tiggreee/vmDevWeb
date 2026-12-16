@@ -11,6 +11,11 @@ const images = [...document.querySelectorAll('[data-es-alt]')].map((element) => 
   en: element.alt,
   es: element.dataset.esAlt,
 }));
+const labels = [...document.querySelectorAll('[data-es-label]')].map((element) => ({
+  element,
+  en: element.getAttribute('aria-label'),
+  es: element.dataset.esLabel,
+}));
 const langToggle = document.querySelector('[data-lang-toggle]');
 
 const t = (en, es) => (document.documentElement.lang === 'es' ? es : en);
@@ -19,6 +24,7 @@ const setLanguage = (lang) => {
   document.documentElement.lang = lang;
   translatable.forEach(({ element, ...text }) => { element.innerHTML = text[lang]; });
   images.forEach(({ element, ...text }) => { element.alt = text[lang]; });
+  labels.forEach(({ element, ...text }) => { element.setAttribute('aria-label', text[lang]); });
 
   if (langToggle) {
     // The button is written in the language it switches to.
