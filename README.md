@@ -21,6 +21,7 @@ Live site: https://www.vmdev.lat/
 - `testing/`: hardware write-up
 - `404.html`: not-found page
 - `assets/`: fonts and images
+- `docs/LICENCIAS-TERCEROS.md`: third-party licences and asset provenance (the MIT licence covers the code, not every asset)
 
 ## Local development
 ```bash
